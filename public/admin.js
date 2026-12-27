@@ -373,7 +373,7 @@ function assessmentReady(a){
  a.url.every((url,k)=>!url.trim()||(/^https:\/\//i.test(url.trim())&&sectionUrl(url)&&a.resource[k].trim()))
 }
 function assessmentEditor(){
- return `<p>${t('اكتب أسئلة تساعد الأسرة على تحديد ما تود مناقشته. يختار ولي الأمر نعم أو لا أو غير متأكد. لا تُحتسب درجة تشخيصية ولا تُحفظ الإجابات.','Ask which topics families wish to discuss. Answers are Yes, No or Unsure. No diagnostic score is calculated and answers are not stored.')}</p>
+ return `<p>${t('اكتب أسئلة مباشرة عن سلوك الطفل. اختر الإجابة بالتكرار أو بنعم ولا وغير متأكد. لا تُحفظ الإجابات ولا تُحتسب درجة تشخيصية.','Ask about observable behaviors. Use frequency options or Yes, No and Unsure. No answers are stored or diagnostic scores calculated.')}</p>
  <div class="cmsActions">${cmsCheck('options.assessments',t('إظهار القسم','Show section'),d.options.assessments)}${cmsCheck('menu.assessments',t('في القائمة','In navigation'),d.menu.assessments)}
  <button class="btn" onclick="addAssessment()">${i('plus')}${t('إضافة استبيان','Add questionnaire')}</button></div>
  <details class="cmsCopy"><summary>${t('نصوص القسم والقائمة','Section and menu text')}</summary>${pair('navigation.assessments','اسم الرابط','Navigation label')}${copyFields('assessments')}</details>
@@ -383,6 +383,7 @@ function assessmentEditor(){
  ${pair(p+'.title','العنوان','Title')}${pair(p+'.intro','الوصف','Description',true)}
  <div class="pair">${field(p+'.min',t('العمر الأدنى بالشهور','Minimum age in months'),false,'number')}${field(p+'.max',t('العمر الأقصى بالشهور','Maximum age in months'),false,'number')}</div>
  ${pair(p+'.guidance','توجيه الأسرة في الملخص','Summary guidance',true)}
+ ${cmsCheck(p+'.frequency',t('الإجابة بتكرار السلوك بدل نعم أو لا','Use frequency answers instead of yes or no'),a.frequency)}
  ${cmsCheck(p+'.booking',t('إظهار زر حجز الاستشارة','Offer booking'),a.booking)}
  <details><summary>${t('مصدر خارجي اختياري','Optional external resource')}</summary>
  ${pair(p+'.resource','نص الرابط','Link label')}${field(p+'.url.0','رابط النسخة العربية (HTTPS)')}${field(p+'.url.1','English URL (HTTPS)')}</details>
@@ -404,7 +405,7 @@ function openAssessmentEdit(n,j){
  target.querySelector('input,textarea')?.focus({preventScroll:true})
 }
 function addAssessment(){
- d.assessments.unshift({visible:true,booking:true,min:'',max:'',title:['',''],intro:['',''],guidance:['',''],resource:['',''],url:['',''],questions:[['','']]})
+ d.assessments.unshift({visible:true,booking:true,frequency:true,min:'',max:'',title:['',''],intro:['',''],guidance:['',''],resource:['',''],url:['',''],questions:[['','']]})
  openAssessmentEdit(0)
 }
 function editQuestion(n,j,step){

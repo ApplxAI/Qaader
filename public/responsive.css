@@ -1354,3 +1354,7 @@ main>header .row{padding-block:6px}
  dialog:has(.assessmentFlow) .close,.assessmentFlow .assessActions{display:none!important}
  .assessmentFlow li{break-inside:avoid}
 }
+.assessmentFlow .frequencyAnswers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;margin-top:12px}
+.assessmentFlow .frequencyAnswers button{line-height:1.5;font-size:15px;overflow-wrap:anywhere}
+.assessmentFlow .frequencyAnswers button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #135d56}
+@media print{.assessmentFlow li{padding:3px 0;font-size:11pt;line-height:1.5}.assessmentFlow .frequencyAnswers{grid-template-columns:repeat(4,minmax(0,1fr))}}

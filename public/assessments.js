@@ -1,21 +1,63 @@
 // Family observations only. No clinical scoring and no transmission of answers.
 function familyChecklist(){
  return {
-  visible:true,booking:true,min:'16',max:'30',
-  title:['مؤشرات التوحد عند الأطفال','Early signs of autism'],
-  intro:['هل لديك تساؤلات عن تواصل طفلك أو لعبه؟ سجّل ما تلاحظه في يومه، واحصل على ملخص يساعدك في حوارك مع المختص.','Have questions about how your child communicates or plays? Organize your observations into a summary to discuss with a professional.'],
-  guidance:['دوّن موقفًا من الحياة اليومية لكل نقطة تود مناقشتها، وشارك ملاحظاتك مع طبيب الأطفال.','Think of a daily example for each concern and share your observations with your child’s doctor.'],
+  visible:true,booking:true,frequency:true,min:'16',max:'30',
+  title:['ملاحظة سلوك الطفل ومؤشرات التوحد','Child behavior and signs of autism'],
+  intro:['أجب عن أسئلة حول استجابة طفلك لاسمه، ولعبه مع الآخرين، وحركاته اليومية. ستحصل على ملخص يوضح تكرار كل سلوك كما لاحظته.','Describe how your child responds to their name, plays with others and moves during the day. Get a summary of how often you observed each behavior.'],
+  guidance:['تختلف مهارات اللعب حسب العمر. قد يلعب الطفل بجوار الأطفال قبل أن يشاركهم اللعب. اذكر لطبيب الأطفال أمثلة من المواقف التي لفتت انتباهك.','Play varies with age. Children may play alongside others before joining in. Share specific examples of behaviors that caught your attention with your child’s doctor.'],
   resource:['الاستبيان الرسمي M-CHAT-R/F بالعربية (PDF)','Official M-CHAT-R/F questionnaire (PDF)'],
   url:['https://www.mchatscreen.com/wp-content/uploads/2015/05/M-CHAT-R_F_Arabic.pdf','https://www.mchatscreen.com/wp-content/uploads/2025/06/M-CHAT-R_F_March_2025.v2.pdf'],
   questions:[
-   ['هل يهمّك مناقشة طريقة استجابة طفلك عندما تناديه في مكان هادئ؟','Would you like to discuss how your child responds when called in a quiet room?'],
-   ['هل لديك تساؤلات عن الطريقة التي يشاركك بها طفلك فرحته بشيء لفت نظره؟','Do you have questions about how your child shares excitement about something interesting?'],
-   ['هل يقلقك استخدام طفلك للإشارات أو تعبيرات الوجه للتواصل معك؟','Are you concerned about how your child uses gestures or facial expressions to communicate?'],
-   ['هل تودّ مناقشة مشاركة طفلك في ألعاب تتبادلان فيها الأدوار؟','Would you like to discuss how your child joins in games that involve taking turns?'],
-   ['هل تلاحظ تكرار حركات أو طرق لعب تودّ فهمها بشكل أفضل؟','Have you noticed repeated movements or patterns of play you would like to understand better?'],
-   ['هل تواجه الأسرة صعوبة عندما يتغيّر الروتين اليومي للطفل؟','Does your family experience difficulties when your child’s daily routine changes?'],
-   ['هل تشغلك ردود فعل طفلك تجاه أصوات أو ملمس أشياء يستخدمها يوميًا؟','Are you concerned about your child’s reactions to everyday sounds or textures?']
-  ]}
+  [
+    "هل يلتفت طفلك أو يردّ عندما يناديه أحد باسمه في مكان هادئ؟",
+    "When someone calls your child’s name in a quiet place, does your child turn or respond?"
+  ],
+  [
+    "هل يلعب طفلك بجوار أطفال آخرين عندما تتاح له الفرصة؟",
+    "When given the chance, does your child play alongside other children?"
+  ],
+  [
+    "هل يشارك طفلك أطفالًا آخرين في اللعب، مثل تبادل الكرة معهم؟",
+    "Does your child join other children in play, such as rolling a ball back and forth?"
+  ],
+  [
+    "هل يرفرف طفلك بيديه بشكل متكرر، مثلما يحدث عند الحماس؟",
+    "Does your child flap their hands repeatedly, for example when excited?"
+  ],
+  [
+    "هل ينظر طفلك إليك ليرى ردّ فعلك عندما يحدث شيء يلفت انتباهه؟",
+    "When something catches your child’s attention, do they look at you to see your reaction?"
+  ],
+  [
+    "هل يحضر طفلك شيئًا أعجبه ليريك إياه، مثل لعبة أو صورة؟",
+    "Does your child bring you something they like to show you, such as a toy or picture?"
+  ],
+  [
+    "هل يستخدم طفلك إشارة بيده ليبيّن لك ما يريده؟",
+    "Does your child use a hand gesture to show you what they want?"
+  ],
+  [
+    "هل يقلّد طفلك حركة تقوم بها أمامه، مثل التصفيق؟",
+    "Does your child copy a movement you make, such as clapping?"
+  ],
+  [
+    "هل يتبادل طفلك معك الأصوات أو الكلمات كأنكما تتحاوران؟",
+    "Does your child take turns making sounds or saying words with you, as if having a conversation?"
+  ],
+  [
+    "هل يكرر طفلك حركة بعينها أثناء اللعب، مثل تدوير عجلة سيارة لفترة طويلة؟",
+    "Does your child repeat a movement during play, such as spinning a toy wheel for a long time?"
+  ],
+  [
+    "هل ينزعج طفلك عند تغيير بسيط في روتينه، مثل تغيير ترتيب أنشطة الصباح؟",
+    "Does a small change in routine, such as a different order of morning activities, upset your child?"
+  ],
+  [
+    "هل يغطي طفلك أذنيه أو يبتعد عند سماع أصوات يومية مثل صوت المكنسة؟",
+    "Does your child cover their ears or move away from everyday sounds such as a vacuum cleaner?"
+  ]
+]}
+
 }
 function assessmentLink(item){
  const url=item.url[en].trim()
@@ -35,7 +77,7 @@ function assessmentsSection(){
 }
 function startAssessment(n,origin){
  const item=d.assessments[n],questions=item.questions,answers=[]
- const labels=[t('نعم','Yes'),t('لا','No'),t('غير متأكد','Unsure')]
+ const labels=item.frequency?[t('غالبًا','Often'),t('أحيانًا','Sometimes'),t('لم ألاحظ ذلك','Never observed'),t('لم تتح لي فرصة الملاحظة','No opportunity to observe')]:[t('نعم','Yes'),t('لا','No'),t('غير متأكد','Unsure')]
  const notice=t('هذا استبيان إرشادي لتنظيم الملاحظات، ولا يشخّص التوحد أو يحدّد احتماله أو شدته.','This reflection guide organizes observations. It cannot diagnose autism or determine its likelihood or severity.')
  const privacy=t('لا نرسل العمر أو الإجابات للخادم. تُمسح عند إغلاق الاستبيان.','Age and answers stay in this window and are cleared when you close it.')
  const consult=()=>item.booking?bookButton():''
@@ -73,7 +115,7 @@ function startAssessment(n,origin){
  function question(j){
   screen(`<div class="assessMeta">${t('السؤال','Question')} ${j+1} ${t('من','of')} ${questions.length}</div>
   <progress value="${j+1}" max="${questions.length}"></progress><h2>${v(questions[j])}</h2>
-  <div class="answerSet">${labels.map((l,k)=>`<button aria-pressed="${answers[j]===k}" data-choice="${k}">${l}</button>`).join('')}</div>
+  ${item.frequency?`<small>${t("فكّر في المواقف اليومية المتاحة لطفلك. كم مرة يحدث ذلك؟","Think about everyday situations. How often does this happen?")}</small>`:""}<div class="answerSet ${item.frequency?'frequencyAnswers':''}">${labels.map((l,k)=>`<button aria-pressed="${answers[j]===k}" data-choice="${k}">${l}</button>`).join('')}</div>
   <div class="assessActions"><button class="btn outline" data-back>${t('السابق','Back')}</button><button class="btn" data-next ${answers[j]==null?'disabled':''}>${j+1===questions.length?copyText('assessments_summary'):t('التالي','Next')} ${arr()}</button></div>`)
   const next=root.querySelector('[data-next]')
   root.querySelectorAll('[data-choice]').forEach(btn=>btn.onclick=()=>{
@@ -87,8 +129,8 @@ function startAssessment(n,origin){
  function summary(){
   const counts=labels.map((_,k)=>answers.filter(a=>a===k).length)
   screen(`<h2>${copyText('assessments_summary')}</h2>
-  <div class="assessTotals">${[t('للمناقشة','To discuss'),t('لا','No'),labels[2]].map((l,k)=>`<span><b>${counts[k]}</b>${l}</span>`).join('')}</div>
-  <p>${notice}</p><p class="assessAdvice">${counts[0]||counts[2]?v(item.guidance):t('لم تحدد نقاطًا للمناقشة. استمر في متابعة نمو طفلك.','You did not flag any topics. Continue following your child’s development.')} ${nextStep}</p>
+  ${item.frequency?`<p>${t("عدد الإجابات حسب التكرار، من إجمالي","Answers by frequency, out of")} ${questions.length}. ${t("كل سلوك يُقرأ على حدة.","Consider each behavior separately.")}</p>`:""}<div class="assessTotals ${item.frequency?'frequencyAnswers':''}">${labels.map((l,k)=>`<span><b>${counts[k]}</b>${l}</span>`).join('')}</div>
+  <p>${notice}</p><p class="assessAdvice">${item.frequency||counts[0]||counts[2]?v(item.guidance):t('لم تحدد نقاطًا للمناقشة. استمر في متابعة نمو طفلك.','You did not flag any topics. Continue following your child’s development.')} ${nextStep}</p>
   <ol>${questions.map((q,j)=>`<li>${v(q)} <b>${labels[answers[j]]}</b></li>`).join('')}</ol>
   <div class="assessActions">${consult()}<button class="btn outline" data-print>${t('طباعة / حفظ PDF','Print / Save PDF')}</button>
   <button class="btn outline" data-back>${t('مراجعة الإجابات','Review answers')}</button></div>`)
