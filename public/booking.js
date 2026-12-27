@@ -143,11 +143,11 @@ function renderCalendar(box,action){
  <label class="check"><input name="enabled" type="checkbox" ${c.enabled?'checked':''}>${t('تفعيل الحجز على الموقع','Enable public bookings')}</label>
  <div class="actions"><button class="btn">${t('حفظ إعدادات الحجز','Save booking settings')}</button><button type="button" onclick="confirmAction('testmail',()=>loadCalendar('testmail'))">${i('mail')} ${t('اختبار البريد','Test email')}</button></div></form></details>
  <div role="status" class="notice">${action==='configure'?t('تم حفظ إعدادات الحجز','Booking settings saved'):''}</div>
- <h3>${t('سجل الحجوزات','Appointments')} · ${rows.length}</h3>
- ${rows.length?rows.map(r=>`<article class="reservation">${reservationInfo(r)}
- <div><bdi>${e(r.slot.replace('T',' '))}</bdi> · ${r.duration} ${t('دقيقة','min')}</div>
- <a href="tel:${e(internationalMobile(r.phone))}"><bdi dir="ltr">${e(internationalMobile(r.phone))}</bdi></a> · <small>${e(r.id)}</small>
- <div class="actions">${r.cancelled?t('ملغي','Cancelled'):`${r.pending?t('جارٍ الإرسال','Sending'):r.sent?t('قَبِل مزوّد البريد الإشعار','Notification accepted'):`<button onclick="loadCalendar('retry',{id:'${r.id}'})">${t('لم يُرسل · إعادة الإرسال','Not sent · Retry')}</button>`}<button class="danger" onclick="confirmAction('cancel',()=>loadCalendar('cancel',{id:'${r.id}'}))">${t('إلغاء الحجز','Cancel appointment')}</button>`}</div></article>`).join(''):t('لا توجد حجوزات حتى الآن.','No bookings yet.')}`
+ <h3 id="bookingLogTitle">${t('سجل الحجوزات','Appointments')} · ${rows.length}</h3>
+ ${rows.length?`<div class="bookingScroll" tabindex="0" role="region" aria-labelledby="bookingLogTitle">
+ <table class="bookingGrid" aria-labelledby="bookingLogTitle">
+ <thead><tr>${[['العميل والجوال','Client & mobile'],['التخصص والنوع','Specialty & type'],['الموعد والمدة','Date & duration'],['رقم الحجز والحالة','Reference & status'],['الإجراءات','Actions']].map(pair=>`<th scope="col">${t(...pair)}</th>`).join('')}</tr></thead>
+ <tbody>${rows.map(bookingRow).join('')}</tbody></table></div>`:t('لا توجد حجوزات حتى الآن.','No bookings yet.')}`
  box.querySelector('form').onsubmit=ev=>{
  ev.preventDefault()
  const f=new FormData(ev.target)
@@ -169,8 +169,20 @@ function modeChoices(service,type){
  const options=type==='checkbox'?['online','onsite']:deliveryModes(service)
  return '<div class="deliveryPick">'+options.map(mode=>`<label><input type="${type}" name="mode" value="${mode}" ${type==='checkbox'?(deliveryModes(service).includes(mode)?'checked':''):(options.length===1?'checked required':'required')}><span>${modeContent(mode)}</span></label>`).join('')+'</div>'
 }
-function reservationInfo(r){
+function bookingRow(r){
  const legacy=r.name.match(/ \[(أونلاين|حضوري)\]$/)
  const mode=r.mode||(legacy?(legacy[1]==='أونلاين'?'online':'onsite'):'')
- return '<strong>'+e(legacy?r.name.slice(0,-legacy[0].length):r.name)+' · '+v(r.service)+'</strong>'+(mode?modeBadges({modes:[mode]}):'')
+ const phone=e(internationalMobile(r.phone))
+ const [date,time]=r.slot.split('T')
+ const status=r.cancelled?t('ملغي','Cancelled'):r.pending?t('جارٍ الإرسال','Sending'):r.sent?t('قَبِل مزوّد البريد الإشعار','Email accepted'):t('لم يُرسل','Not sent')
+ return `<tr>
+ <th scope="row"><bdi>${e(legacy?r.name.slice(0,-legacy[0].length):r.name)}</bdi>
+ <a href="tel:${phone}">${i('smartphone')}<bdi dir="ltr">${phone}</bdi></a></th>
+ <td>${v(r.service)}${mode?modeBadges({modes:[mode]}):''}</td>
+ <td><bdi dir="ltr">${e(date)} · ${e(time)}</bdi><small>${r.duration} ${t('دقيقة','min')}</small></td>
+ <td><bdi dir="ltr">${e(r.id)}</bdi><small class="${r.cancelled?'voided':r.pending?'pending':r.sent?'accepted':'unsent'}">${status}</small></td>
+ <td>${r.cancelled?'—':`<div class="actions">
+ ${!r.pending&&!r.sent?`<button type="button" onclick="loadCalendar('retry',{id:'${r.id}'})">${t('إعادة الإرسال','Retry email')}</button>`:''}
+ <button type="button" class="danger" onclick="confirmAction('cancel',()=>loadCalendar('cancel',{id:'${r.id}'}))">${t('إلغاء الحجز','Cancel appointment')}</button></div>`}</td>
+ </tr>`
 }

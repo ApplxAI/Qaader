@@ -1234,3 +1234,23 @@ main>header .row{padding-block:6px}
  .desk textarea,.svcDialog textarea{field-sizing:content;max-height:42dvh;min-height:90px}
 }
 .people.deferPortraits .portrait,.galleryStage.deferScenes .frame .scene{background-image:none}
+
+.bookingScroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;overscroll-behavior-x:contain}
+.bookingGrid{border-spacing:0;width:100%;min-width:770px;text-align:start;font-size:14px;line-height:1.6}
+.bookingGrid :is(th,td){text-align:start;vertical-align:middle;padding:12px 10px;overflow-wrap:anywhere}
+.bookingGrid thead th{background:#173454;color:white;white-space:nowrap}
+.bookingGrid tbody :is(th,td){border-top:1px solid var(--line)}
+.bookingGrid tbody tr:nth-child(even){background:#f6fafb}
+.bookingGrid tbody tr:is(:hover,:focus-within){background:#edf8f6}
+.bookingGrid tbody th{width:23%;min-width:180px}
+.bookingGrid td:nth-child(2){width:19%}
+.bookingGrid bdi[dir=ltr]{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bookingGrid th a{display:flex;align-items:center;gap:5px;min-height:44px;color:#006b64;text-decoration:underline;text-underline-offset:3px}
+.bookingGrid .modeBadges,.bookingGrid small{display:flex;margin-top:5px;font-size:13px}
+.bookingGrid small{color:#54667a}
+.bookingGrid .accepted{color:#006b64}
+.bookingGrid .unsent{color:#9f4610}
+.bookingGrid .voided{color:#933047}
+.bookingGrid .actions{display:grid;gap:6px}
+.desk .bookingGrid .actions button{font-size:13px;white-space:nowrap;padding:6px 10px;min-height:44px}
+.desk .bookingGrid .actions .danger{border-color:#e7b8be;color:#a23136}
