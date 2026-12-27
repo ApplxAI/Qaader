@@ -136,20 +136,44 @@ function startAssessment(n,origin){
    if(!groups.has(key))groups.set(key,[])
    groups.get(key).push(j)
   })
-  const report=Array.from(groups,([key,indices])=>{
-   const breakdown=labels.map((label,k)=>label+' ('+indices.filter(j=>answers[j]===k).length+')').join(' · ')
-   return `<section class="domainReport">${key?`<h3>${key}</h3><small>${breakdown}</small>`:''}<ol>${indices.map(j=>`<li value="${j+1}">${v(questions[j])} <b>${labels[answers[j]]}</b></li>`).join('')}</ol></section>`
-  }).join('')
-  const counts=labels.map((_,k)=>answers.filter(a=>a===k).length)
+
+  const report=Array.from(groups,([key,indices])=>
+   `<section class="domainReport">${key?`<h3>${key}</h3>`:''}<ol>${indices.map(j=>`<li value="${j+1}">${v(questions[j])} <b>${labels[answers[j]]}</b></li>`).join('')}</ol></section>`
+  ).join('')
+  // Match only the original wording. Never infer meaning from an edited prompt or its position.
+  const original=familyChecklist().questions
+  const observations=[]
+  function note(index,choice,ar,english){
+   const j=questions.findIndex(q=>q[0]===original[index][0]&&q[1]===original[index][1])
+   if(item.frequency&&j>=0&&answers[j]===choice)observations.push(t(ar,english))
+  }
+  note(0,2,'لم تلاحظ استجابة طفلك لاسمه في مكان هادئ.','You have not observed a response to their name in a quiet place.')
+  note(11,2,'لم تلاحظ أن طفلك يعبّر عن احتياجاته بصوت أو كلمة أو إشارة.','You have not observed your child expressing needs with sounds, words or gestures.')
+  note(16,2,'لم تلاحظ مشاركة طفلك في اللعب مع أطفال آخرين.','You have not observed your child joining other children in play.')
+  note(36,0,'ذكرت أن الأصوات أو الروائح كثيرًا ما تصعّب المشاركة في وجبة الأسرة.','You reported that sounds or smells often make family meals difficult.')
+  note(38,0,'ذكرت أن طفلك كثيرًا ما يترك نشاطًا يحبه عندما يصعب عليه التعبير عن احتياجه.','You reported that your child often leaves an enjoyable activity when struggling to express a need.')
+  note(26,0,'ذكرت أن الانتقال من لعبة مفضلة إلى نشاط آخر غالبًا ما يكون صعبًا.','You reported frequent difficulty moving from a favorite game to another activity.')
+  note(20,0,'لاحظت أن طفلك يرفرف بيديه كثيرًا.','You often see your child flap their hands.')
+  const advice=loss==='yes'?t('ذكرت أن طفلك فقد مهارة كان يستخدمها. تواصل مع طبيب الأطفال دون انتظار، واذكر متى لاحظت التغيّر.','You reported loss of a skill. Contact your child’s doctor promptly and describe when the change began.'):
+   loss==='unsure'?t('إذا كنت غير متأكد من فقدان مهارة، ناقش مع طبيب الأطفال ما كان طفلك يفعله سابقًا وما يفعله الآن.','Discuss possible skill loss with your child’s doctor, describing what your child used to do and what they do now.'):
+   item.frequency&&answers.every(a=>a>=3)?t('لم تتوفر ملاحظات كافية. إذا كنت قلقًا بشأن نمو طفلك فتحدث مع طبيب الأطفال.','There were no applicable observations. Speak to your child’s doctor if you have developmental concerns.'):nextStep
   screen(`<h2>${copyText('assessments_summary')}</h2>
   <div class="assessMeta"><span>${t('السنوات','Years')} · ${+years}</span><span>${t('الشهور','Months')} · ${+months}</span></div>
-  ${item.frequency?`<p>${t("عدد الإجابات حسب التكرار، من إجمالي","Answers by frequency, out of")} ${questions.length}. ${t("كل سلوك يُقرأ على حدة.","Consider each behavior separately.")}</p>`:""}<div class="assessTotals ${item.frequency?'frequencyAnswers':''}">${labels.map((l,k)=>`<span><b>${counts[k]}</b>${l}</span>`).join('')}</div>
-  <p>${notice}</p><p class="assessAdvice">${item.frequency||counts[0]||counts[2]?v(item.guidance):t('لم تحدد نقاطًا للمناقشة. استمر في متابعة نمو طفلك.','You did not flag any topics. Continue following your child’s development.')} ${nextStep}</p>
-  ${loss&&loss!=='no'?`<p class="assessAdvice">${t('أشرت إلى فقدان مهارة أو عدم التأكد من ذلك. تواصل مع طبيب الأطفال الآن ولا تنتظر فحصًا آخر.','You reported possible loss of a skill. Speak to your child’s doctor promptly rather than waiting for another screening.')}</p>`:''}
-  ${report}
+  <div class="assessAdvice"><strong>${t('الخطوة التالية','Next step')}</strong><p>${advice}</p></div>
+  ${observations.length?`<h3>${t('مواقف من إجاباتك لمناقشتها مع الطبيب','Examples to discuss with your doctor')}</h3><ul>${observations.map(o=>`<li>${o}</li>`).join('')}</ul>`:''}
+  <p>${v(item.guidance)}</p>
+  <p>${t('لا يمكن تقدير احتمال التوحد من هذه الإجابات أو تأكيده أو استبعاده. تحديد الشدة يتطلب تقييم المختص لتواصل الطفل وسلوكه والدعم الذي يحتاجه في حياته اليومية.','These answers cannot estimate autism likelihood or confirm or exclude autism. Severity requires professional assessment of communication, behavior and everyday support needs.')}</p>
+  <button class="btn outline" data-report aria-expanded="false" aria-controls="fullReport">${t('عرض الإجابات بالتفصيل','Show all answers')}</button>
+  <div id="fullReport" hidden>${report}</div>
   <div class="assessActions">${consult()}<button class="btn outline" data-print>${t('طباعة / حفظ PDF','Print / Save PDF')}</button>
   <button class="btn outline" data-back>${t('مراجعة الإجابات','Review answers')}</button></div>`)
   root.querySelector('[data-back]').onclick=()=>question(0)
+  const toggle=root.querySelector('[data-report]'),full=root.querySelector('#fullReport')
+  toggle.onclick=()=>{
+   full.hidden=!full.hidden
+   toggle.setAttribute('aria-expanded',String(!full.hidden))
+   toggle.textContent=full.hidden?t('عرض الإجابات بالتفصيل','Show all answers'):t('إخفاء التفاصيل','Hide details')
+  }
   root.querySelector('[data-print]').onclick=()=>window.print()
  }
  age()

@@ -1312,7 +1312,7 @@ main>header .row{padding-block:6px}
 .assessMark svg{width:50%;height:50%}
 .assessmentCard h3{font-size:clamp(21px,2vw,29px);margin:10px 0 4px;color:var(--ink)}
 .assessmentCard p{margin:0;max-width:70ch}
-.assessMeta,.assessActions,.answerSet,.assessTotals{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.assessMeta,.assessActions,.answerSet{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .assessMeta,.assessName,.assessmentLink{color:#116d64;font-size:15px;font-weight:700}
 .assessMeta span+span{border-inline-start:1px solid #a6c7c5;padding-inline-start:12px}
 .assessActions{margin-top:20px;gap:14px 20px}
@@ -1324,11 +1324,13 @@ main>header .row{padding-block:6px}
 .assessAge{display:grid;gap:10px}
 .assessAge input{font-size:17px;width:100%;padding:10px 14px;border:1px solid #b2cdd1;border-radius:12px}
 #ageError{color:#a23136}
-.answerSet button,.assessTotals span{flex:1;min-width:85px;text-align:center;border:1px solid #ccdfdf;background:#f8fbfb;border-radius:14px;padding:12px 8px;min-height:48px;color:#173454;font-weight:700}
+.answerSet button{flex:1;min-width:85px;text-align:center;border:1px solid #ccdfdf;background:#f8fbfb;border-radius:14px;padding:12px 8px;min-height:48px;color:#173454;font-weight:700}
 .answerSet button[aria-pressed=true]{background:#156f67;color:white;border-color:#156f67}
 .assessmentFlow .assessActions .btn{margin:0}
 .assessmentFlow button:disabled{opacity:.5;cursor:not-allowed}
-.assessTotals b{display:block;color:#176e64;font-size:22px}
+.assessmentFlow .assessAdvice{margin-block:18px}
+.assessmentFlow .assessAdvice p{margin:4px 0}
+@media print{.assessmentFlow #fullReport[hidden]{display:block!important}.assessmentFlow [data-report]{display:none}}
 .assessmentFlow li{padding:8px 0;border-bottom:1px solid #dce9e9}
 .assessmentFlow li b{color:#12685e}
 .assessAdvice{background:#eef8f5;border-radius:12px;padding:14px;border-inline-start:4px solid var(--teal)}
@@ -1341,8 +1343,8 @@ main>header .row{padding-block:6px}
  .assessMark{width:62px;border-radius:18px}
  .assessMark:after{width:11px;height:11px;border-width:2px}
  .assessmentCard .assessActions{flex-direction:column;align-items:stretch;text-align:center}
- .answerSet,.assessTotals{gap:6px}
- .answerSet button,.assessTotals span{min-width:68px;font-size:14px}
+ .answerSet{gap:6px}
+ .answerSet button{min-width:68px;font-size:14px}
  .assessmentFlow .assessActions>*{flex:auto;justify-content:center}
  .assessmentEdit,.assessmentQuestion{padding:10px}
 }
