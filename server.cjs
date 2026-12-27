@@ -11,7 +11,7 @@ const media=require('./media.cjs')(dir,()=>db.live)
 let session='',until=0,idle=0,checking=false,failures=[],requests=[]
 const cookie=prod?'__Host-qader=':'qader='
 const attrs='; HttpOnly; SameSite=Strict'+(prod?'; Path=/; Secure':'; Path=/api')
-const routes=new Set('state save publish discard login logout social reservations configure testmail cancel retry removeCancelled book'.split(' ').map(x=>'/api/'+x))
+const routes=new Set('state save publish discard login logout social reservations configure testmail cancel retry book'.split(' ').map(x=>'/api/'+x))
 function validLink(value){
  try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&value===value.trim()}catch{return false}
 }
@@ -150,7 +150,7 @@ if(path==='/api/login'){
 }else if(!validSession())return send(401,{})
 idle=Date.now()+30*60000
 if(path==='/api/social')return await social.manage(body,send)
-if(['reservations','configure','testmail','cancel','retry','removeCancelled'].includes(path.slice(5)))return await appointments.manage(path.slice(5),body,send)
+if(['reservations','configure','testmail','cancel','retry'].includes(path.slice(5)))return await appointments.manage(path.slice(5),body,send)
 if(path==='/api/logout'){session='';res.setHeader('Set-Cookie',cookie+attrs+'; Max-Age=0');return send(200,{})}
 if(['/api/save','/api/publish','/api/discard'].includes(path)){
 if(body.version!==db.version)return send(409,{})

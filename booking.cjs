@@ -79,14 +79,6 @@ function book(b,send){
  void deliver(row)
 }
 async function manage(action,b,send){
- if(action==='removeCancelled'){
-  if(!Array.isArray(b.ids)||!b.ids.length||b.ids.length>100)return send(400,{})
-  const ids=new Set(b.ids)
-  const matched=data.rows.filter(r=>ids.has(r.id))
-  if(matched.length!==b.ids.length||matched.some(r=>r.cancelled!==true||busy.has(r.id)))return send(409,{})
-  save({...data,rows:data.rows.filter(r=>!ids.has(r.id))})
-  return send(200,{removed:matched.length})
- }
  if(action==='configure'){
  const {enabled,days,start,end,duration,to,from,key}=b
  if(typeof enabled!=='boolean'||!Array.isArray(days)||!days.length||!days.every(n=>Number.isInteger(n)&&n>=0&&n<=6)||!time(start)||!time(end)||![15,30,45,60,90].includes(duration)||minute(end)-minute(start)<duration||typeof key!=='string'||key.length>256||typeof to!=='string'||typeof from!=='string'||(to&&!email(to))||(from&&!email(from))||(enabled&&(!email(to)||!email(from)||!(key||token()))))return send(400,{})
