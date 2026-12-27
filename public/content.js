@@ -523,7 +523,7 @@ function initContent(data){
  data.navigation={...structuredClone(defaultNavigation),...data.navigation}
  data.menu={...Object.fromEntries(Object.keys(defaultNavigation).map(k=>[k,k!=='gallery'])),...data.menu}
  data.options={...Object.fromEntries([...sectionKeys,...Object.keys(optionsList)].map(k=>[k,true])),...data.options}
- data.assessments??=[familyChecklist()]
+ data.assessments??=[]
  if(data.order&&!data.order.includes('assessments'))data.order.splice(data.order.indexOf('services')+1,0,'assessments')
  data.customSections??=[]
  const keys=new Set([...sectionKeys,...data.customSections.map(s=>s.id).filter(id=>/^section-[a-f0-9]{24}$/.test(id))])

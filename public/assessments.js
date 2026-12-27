@@ -1,53 +1,3 @@
-// Family observations only. No clinical scoring and no transmission of answers.
-function familyChecklist(){
- return {
-  visible:true,booking:true,frequency:true,min:'',max:'',
-  title:['استبيان الوالدين لملاحظة مؤشرات التوحد','Parent questionnaire on autism-related behaviors'],
-  intro:['أجب عن أسئلة حول سلوك طفلك في مواقف يومية، مثل الاستجابة لاسمه واللعب مع الآخرين وتكرار الحركات. بعد آخر سؤال ستظهر لك إجاباتك موزّعة على ثمانية محاور.','Answer questions about everyday behavior, including responding to a name, playing with others and repetitive movements. See a summary across eight areas after the last question.'],
-  guidance:['تختلف المهارات بحسب عمر الطفل. اذكر للطبيب أمثلة على ما يحدث، ومتى يحدث، وكيف يؤثر على مشاركة الطفل في يومه.','Skills vary with age. Tell your doctor what happens, when it happens and how it affects everyday activities.'],
-  resource:['',''],url:['',''],domains:[["الاستجابة والتبادل الاجتماعي","Social responses"],["الانتباه المشترك والإشارات","Shared attention and gestures"],["فهم الكلام والتعبير","Understanding and expression"],["اللعب والتقليد","Play and imitation"],["الحركات والاهتمامات المتكررة","Repeated movements and interests"],["المرونة والانتقال بين الأنشطة","Flexibility and transitions"],["الاستجابات الحسية","Sensory responses"],["المشاركة اليومية واحتياج المساعدة","Daily participation and help"]],questions:[["هل يلتفت طفلك أو يردّ عندما يناديه أحد باسمه في مكان هادئ؟","When called by name in a quiet place, does your child turn or respond?","0"],
-  ["هل يبتسم لك عندما تبتسم له أثناء اللعب؟","Does your child smile back when you smile during play?","0"],
-  ["هل يبدأ طفلك تفاعلًا معك، مثل أن يلمسك لتلتفت إليه؟","Does your child initiate contact, such as by touching you to get your attention?","0"],
-  ["هل ينظر إليك طفلك ليرى ردّ فعلك عندما يحدث شيء مفاجئ؟","Does your child look to you for your reaction when something unexpected happens?","0"],
-  ["هل يطلب القرب من شخص مألوف عندما يحتاج إلى الطمأنينة؟","Does your child seek comfort from someone familiar when upset?","0"],
-  ["هل يحضر طفلك شيئًا يثير اهتمامه ليريك إياه؟","Does your child bring interesting objects over to show you?","1"],
-  ["هل يتبادل النظر بينك وبين شيء لفت انتباهه؟","Does your child shift their gaze between you and something interesting?","1"],
-  ["هل يستخدم طفلك يده ليبيّن لك أي شيء يريده من بين عدة أشياء؟","Does your child use a hand gesture to show which item they want?","1"],
-  ["هل يشاركك النظر إلى صورة في كتاب عندما تتحدث عنها؟","Does your child look at a picture with you while you talk about it?","1"],
-  ["هل يستخدم إشارة واضحة للرفض، مثل هز الرأس أو إبعاد الشيء؟","Does your child gesture to refuse something, for example by shaking their head or pushing it away?","1"],
-  ["هل يستجيب لطلب مألوف وبسيط مثل «هات الحذاء»؟","Does your child respond to a familiar request such as “bring your shoe”?","2"],
-  ["هل يحاول إخبارك بما يحتاجه بصوت أو كلمة أو إشارة؟","Does your child use a sound, word or gesture to tell you what they need?","2"],
-  ["هل يتبادل معك الأصوات أو الكلمات كأنكما تتحاوران؟","Does your child exchange sounds or words with you as if having a conversation?","2"],
-  ["هل يحاول توصيل طلبه بطريقة أخرى إذا لم تفهمه من أول مرة؟","If you do not understand a request, does your child try another way to communicate it?","2"],
-  ["هل يكرر طفلك كلمات يسمعها بنفس النغمة في مواقف مختلفة؟","Does your child repeat words in the same tone across different situations?","2"],
-  ["هل يلعب طفلك بجوار أطفال آخرين عندما تتاح له الفرصة؟","Does your child play alongside other children when given the opportunity?","3"],
-  ["هل يشارك طفلك أطفالًا آخرين في اللعب، مثل تبادل الكرة معهم؟","Does your child join other children in play, such as rolling a ball back and forth?","3"],
-  ["هل يقلّد حركة تقوم بها أمامه مثل التصفيق؟","Does your child copy a movement you make, such as clapping?","3"],
-  ["هل يستخدم ألعابه لتمثيل موقف مألوف، مثل إطعام دمية؟","Does your child act out familiar activities with toys, such as feeding a doll?","3"],
-  ["هل يتبادل الأدوار معك في لعبة بسيطة مثل وضع المكعبات فوق بعضها؟","Does your child take turns with you in a simple game like stacking blocks?","3"],
-  ["هل يرفرف طفلك بيديه بشكل متكرر، مثلًا عند الحماس؟","Does your child flap their hands repeatedly, for example when excited?","4"],
-  ["هل يهز جسمه للأمام والخلف بشكل متتابع أثناء الجلوس؟","Does your child repeatedly rock back and forth while sitting?","4"],
-  ["هل يدور حول نفسه عدة مرات متتالية؟","Does your child spin around several times in a row?","4"],
-  ["هل يقضي وقتًا طويلًا في تحريك جزء صغير من لعبة، مثل عجلة السيارة؟","Does your child spend a long time moving one part of a toy, such as a wheel?","4"],
-  ["هل يرتب الأشياء في صفوف ويعيدها إلى نفس المكان إذا تحركت؟","Does your child line things up and restore their positions if moved?","4"],
-  ["هل ينزعج عند تغير ترتيب الأنشطة اليومية المعتادة؟","Does a change in the order of daily activities upset your child?","5"],
-  ["هل يصعب عليه ترك لعبة مفضلة للانتقال إلى نشاط آخر؟","Does your child have difficulty leaving a favorite game for a different activity?","5"],
-  ["هل يصر على استخدام نفس الكوب أو الطبق رغم وجود بديل مشابه؟","Does your child insist on the same cup or plate despite a similar alternative?","5"],
-  ["هل يشارك في طريقة جديدة للعب بلعبة مألوفة عندما تعرضها عليه؟","Does your child try a different way to play with a familiar toy when you demonstrate it?","5"],
-  ["هل يساعده تنبيهه مسبقًا على الانتقال من اللعب إلى الاستحمام مثلًا؟","Does advance notice help your child switch activities, for example from play to bath time?","5"],
-  ["هل يغطي أذنيه أو يبتعد عند سماع أصوات يومية مثل المكنسة؟","Does your child cover their ears or move away from everyday sounds like a vacuum cleaner?","6"],
-  ["هل ينزعج من ملمس ملابس معينة أو من بطاقات الملابس؟","Do certain fabrics or clothing tags bother your child?","6"],
-  ["هل يرفض بعض الأطعمة بسبب قوامها رغم تقبّله لطعمها بقوام آخر؟","Does your child refuse certain food textures while accepting the same flavor in another form?","6"],
-  ["هل يتابع الأضواء أو الانعكاسات المتحركة لفترة طويلة؟","Does your child watch moving lights or reflections for a long time?","6"],
-  ["هل يبحث عن إحساس متكرر مثل فرك سطح معين بيده؟","Does your child seek out repeated sensations such as rubbing a particular surface?","6"],
-  ["هل يحتاج طفلك إلى مساعدتك لفهم ما سيحدث في نشاط مألوف؟","Does your child need your help to understand what happens next in a familiar activity?","7"],
-  ["هل يصعب على طفلك المشاركة في وجبة الأسرة بسبب الأصوات أو الروائح؟","Do sounds or smells make it difficult for your child to join family meals?","7"],
-  ["هل يحتاج إلى مساعدة شخص بالغ حتى يبدأ اللعب مع طفل آخر؟","Does your child need an adult’s help to start playing with another child?","7"],
-  ["هل يضطر طفلك إلى ترك نشاط يستمتع به عندما يصعب عليه التعبير عن احتياجه؟","Does your child leave an enjoyable activity when they struggle to express a need?","7"],
-  ["هل يستطيع العودة إلى النشاط بعد أن تساعده على الهدوء؟","Can your child return to an activity after you help them settle?","7"]]
-
-}
-}
 function assessmentLink(item){
  const url=item.url[en].trim()
  if(!/^https:\/\//i.test(url)||!sectionUrl(url)||!item.resource[en].trim())return ''
@@ -230,7 +180,7 @@ function startAssessment(n,origin){
    years=y;months=m
    const value=Number(y)*12+Number(m)
    if(item.max!==''&&(value<+item.min||value>+item.max)){
-    screen(`<h2>${t('هذا الاستبيان لعمر مختلف','This guide is for a different age group')}</h2><p>${t('الفئة العمرية','Age range')} <bdi dir="ltr">${e(item.min)}–${e(item.max)}</bdi> ${t('شهرًا','months')}. ${clinical&&d.assessments.some(a=>a.visible&&a.max===''&&a.questions.length)?t('يمكنك إغلاق هذه النافذة واختيار استبيان ملاحظات الوالدين المفتوح لكل الأعمار. لن يحسب الاستبيان درجة احتمال.','Close this window to use the all-ages parent questionnaire, which provides observations without a likelihood score.'):''} ${nextStep}</p><div class="assessActions"><button class="btn outline" data-back>${t('تعديل العمر','Edit age')}</button>${consult()}</div>`)
+    screen(`<h2>${t('هذا الاستبيان لعمر مختلف','This guide is for a different age group')}</h2><p>${t('الفئة العمرية','Age range')} <bdi dir="ltr">${e(item.min)}–${e(item.max)}</bdi> ${t('شهرًا','months')}. ${nextStep}</p><div class="assessActions"><button class="btn outline" data-back>${t('تعديل العمر','Edit age')}</button>${consult()}</div>`)
     root.querySelector('[data-back]').onclick=age
     return
    }
@@ -280,27 +230,12 @@ function startAssessment(n,origin){
   const report=Array.from(groups,([key,indices])=>
    `<section class="domainReport">${key?`<h3>${key}</h3>`:''}<ol>${indices.map(j=>`<li value="${j+1}">${v(questions[j])} <b>${labels[answers[j]]}</b></li>`).join('')}</ol></section>`
   ).join('')
-  // Match only the original wording. Never infer meaning from an edited prompt or its position.
-  const original=familyChecklist().questions
-  const observations=[]
-  function note(index,choice,ar,english){
-   const j=questions.findIndex(q=>q[0]===original[index][0]&&q[1]===original[index][1])
-   if(item.frequency&&j>=0&&answers[j]===choice)observations.push(t(ar,english))
-  }
-  note(0,2,'لم تلاحظ استجابة طفلك لاسمه في مكان هادئ.','You have not observed a response to their name in a quiet place.')
-  note(11,2,'لم تلاحظ أن طفلك يعبّر عن احتياجاته بصوت أو كلمة أو إشارة.','You have not observed your child expressing needs with sounds, words or gestures.')
-  note(16,2,'لم تلاحظ مشاركة طفلك في اللعب مع أطفال آخرين.','You have not observed your child joining other children in play.')
-  note(36,0,'ذكرت أن الأصوات أو الروائح كثيرًا ما تصعّب المشاركة في وجبة الأسرة.','You reported that sounds or smells often make family meals difficult.')
-  note(38,0,'ذكرت أن طفلك كثيرًا ما يترك نشاطًا يحبه عندما يصعب عليه التعبير عن احتياجه.','You reported that your child often leaves an enjoyable activity when struggling to express a need.')
-  note(26,0,'ذكرت أن الانتقال من لعبة مفضلة إلى نشاط آخر غالبًا ما يكون صعبًا.','You reported frequent difficulty moving from a favorite game to another activity.')
-  note(20,0,'لاحظت أن طفلك يرفرف بيديه كثيرًا.','You often see your child flap their hands.')
   const advice=loss==='yes'?t('ذكرت أن طفلك فقد مهارة كان يستخدمها. تواصل مع طبيب الأطفال دون انتظار، واذكر متى لاحظت التغيّر.','You reported loss of a skill. Contact your child’s doctor promptly and describe when the change began.'):
    loss==='unsure'?t('إذا كنت غير متأكد من فقدان مهارة، ناقش مع طبيب الأطفال ما كان طفلك يفعله سابقًا وما يفعله الآن.','Discuss possible skill loss with your child’s doctor, describing what your child used to do and what they do now.'):
    item.frequency&&answers.every(a=>a>=3)?t('لم تتوفر ملاحظات كافية. إذا كنت قلقًا بشأن نمو طفلك فتحدث مع طبيب الأطفال.','There were no applicable observations. Speak to your child’s doctor if you have developmental concerns.'):nextStep
   screen(`<h2>${copyText('assessments_summary')}</h2>
   <div class="assessMeta"><span>${t('السنوات','Years')} · ${+years}</span><span>${t('الشهور','Months')} · ${+months}</span></div>
   <div class="assessAdvice"><strong>${t('الخطوة التالية','Next step')}</strong><p>${advice}</p></div>
-  ${observations.length?`<h3>${t('مواقف من إجاباتك لمناقشتها مع الطبيب','Examples to discuss with your doctor')}</h3><ul>${observations.map(o=>`<li>${o}</li>`).join('')}</ul>`:''}
   <p>${v(item.guidance)}</p>
   <p>${t('لا يمكن تقدير احتمال التوحد من هذه الإجابات أو تأكيده أو استبعاده. تحديد الشدة يتطلب تقييم المختص لتواصل الطفل وسلوكه والدعم الذي يحتاجه في حياته اليومية.','These answers cannot estimate autism likelihood or confirm or exclude autism. Severity requires professional assessment of communication, behavior and everyday support needs.')}</p>
   <button class="btn outline" data-report aria-expanded="false" aria-controls="fullReport">${t('عرض الإجابات بالتفصيل','Show all answers')}</button>
