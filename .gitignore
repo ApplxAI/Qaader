@@ -1,0 +1,15 @@
+private/
+.env
+.env.*
+*.key
+*.pem
+admin.txt
+bookings.json
+social.json
+site.json
+reels/
+*.tmp
+*.log
+node_modules/
+.DS_Store
+Thumbs.db

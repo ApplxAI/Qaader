@@ -1,0 +1,132 @@
+/* Public site motion. Elements remain visible without JavaScript. */
+@keyframes qaderRise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes qaderFocus{from{opacity:.45;scale:1.045}to{opacity:1;scale:1}}
+@keyframes qaderDraw{from{scale:0 1}to{scale:1 1}}
+@keyframes qaderGleam{from{transform:translateX(-180%) skewX(-20deg)}to{transform:translateX(480%) skewX(-20deg)}}
+@keyframes qaderOpen{from{opacity:0;translate:0 12px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
+@media (prefers-reduced-motion:no-preference){
+ :root{--ease-out:cubic-bezier(.2,.75,.25,1);--start:right;--forward:-4px}
+ :root[dir=ltr]{--start:left;--forward:4px}
+ .hero{overflow:clip}
+ .hero>img{animation:qaderFocus 1.65s var(--ease-out) backwards}
+ .copy>:is(.label,h1,p,.actions){animation:qaderRise .68s var(--ease-out) backwards}
+ .copy h1{animation-delay:.1s}
+ .copy p{animation-delay:.22s}
+ .copy .actions{animation-delay:.32s}
+ .copy .label:before,.enterView .label:before,.enterView .label:after{transform-origin:var(--start);animation:qaderDraw .64s .22s var(--ease-out) backwards}
+ .copy h1 em{display:inline-block;max-width:100%;position:relative}
+ .copy h1 em:after{content:"";position:absolute;bottom:-.19em;inset-inline-end:1%;width:36%;height:.12em;border-top:.065em solid #edaa36;border-radius:50%;transform-origin:var(--start);animation:qaderDraw .68s .68s var(--ease-out) backwards;pointer-events:none}
+ .copy .booking,.shortcuts .booking{position:relative;overflow:hidden}
+ .copy .booking:after,.shortcuts .booking:after{content:"";position:absolute;left:0;top:0;height:100%;width:32%;background:linear-gradient(90deg,transparent,#ffffff4a,transparent);pointer-events:none;animation:qaderGleam 1.1s 1.32s both}
+ .enterView:not(:focus-within){animation:qaderRise .56s var(--ease-out) backwards}
+ .enterView.wave1{animation-delay:.065s}
+ .enterView.wave2{animation-delay:.13s}
+ .enterView.wave3{animation-delay:.195s}
+ .card .symbol,.person .portrait,.more svg,.hero .outline svg,.booking svg{transition:transform .38s var(--ease-out)}
+ .hero .btn:active,.shortcuts .booking:active,.galleryButtons button:active{scale:.97}
+ dialog[open]:has(.serviceDetail,#consult,article){animation:qaderOpen .3s var(--ease-out)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .card:hover .symbol{transform:rotate(-5deg) scale(1.08)}
+ .person:hover .portrait{transform:scale(1.05)}
+ .card:hover .more svg,a.more:hover svg,.hero .outline:hover svg{transform:translateX(var(--forward))}
+ .booking:hover svg{transform:rotate(-9deg)}
+}
+
+.photoArea{position:relative;overflow:clip}
+.photoViewer .photoArea:has(.outgoing){overflow:hidden}
+.photoViewer .photoArea:not(:has(.outgoing)){overflow:visible}
+.galleryDots button{position:relative}
+.galleryDots [aria-current=true]:after{content:"";position:absolute;width:min(26px,90%);height:9px;border-radius:9px;background:var(--teal);transform-origin:right}
+[dir=ltr] .galleryDots [aria-current=true]:after{transform-origin:left}
+.galleryDots [aria-current=true]:before{background:#b6d7d4}
+@keyframes galleryGlow{from{background-color:transparent;backdrop-filter:blur(0)}to{background-color:#041323f5;backdrop-filter:blur(6px)}}
+@keyframes galleryIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+@keyframes galleryPan{from{scale:1}to{scale:1.065}}
+@media(prefers-reduced-motion:no-preference){
+ .galleryStage .frame{transition:transform .76s cubic-bezier(.45,0,.14,1),opacity .55s ease}
+ .galleryStage .frame[data-place=away][data-edge=left]{transform:translateX(-212%) scale(.86)}
+ .galleryStage .frame[data-place=away][data-edge=right]{transform:translateX(212%) scale(.86)}
+ .galleryStage .frame[data-place=center] figcaption{animation:galleryIn .46s .32s backwards}
+ .galleryStage .frame[data-place=center] :is(.scene,img){animation:galleryPan 6s ease-out both}
+ .galleryStage .zoomIcon,.viewerBar button,.viewerClose{transition:scale .28s,background .25s}
+ .galleryStage .frame:hover .zoomIcon,.viewerBar button:hover,.viewerClose:hover{scale:1.1}
+ .photoViewer[open]::backdrop{animation:galleryGlow .42s both}
+ .photoViewer[open].leaving::backdrop{animation:galleryFade .34s forwards}
+ .photoViewer[open] :is(.viewerTop,.viewerBar){animation:galleryIn .35s .16s backwards}
+ .photoViewer[open].leaving :is(.viewerTop,.viewerBar){animation:none;opacity:0;transition:opacity .19s}
+}
+@keyframes galleryFade{to{background-color:transparent;backdrop-filter:blur(0)}}
+@media(max-width:420px){.galleryHeader{flex-wrap:wrap}.galleryHeader .galleryButtons{gap:0}.galleryHeader>div:first-child{flex:1;min-width:120px}}
+.readingLine{position:fixed;inset:0 0 auto;height:3px;z-index:25;background:linear-gradient(90deg,#edaa36,#00a999 32%,#00776f);transform:scaleX(0);transform-origin:right;pointer-events:none}
+[dir=ltr] .readingLine{transform-origin:left}
+.galleryHeader{justify-content:center;text-align:center}
+.galleryHeader .label{justify-content:center}
+.galleryHeader .label:after{content:"";width:34px;height:3px;border-radius:4px;background:#efa934}
+.viewerBar{flex-direction:column;gap:0}
+.viewerBar strong{width:100%;max-height:48px;scrollbar-width:none;overflow-wrap:anywhere}
+.viewerBar strong::-webkit-scrollbar{display:none}
+.viewerDots{display:flex;justify-content:center;max-width:100%;overflow:auto}
+.photoViewer .viewerDots button{width:min(30px,8.5vw);height:38px;border:none;background:none}
+.viewerDots button:before{content:"";width:8px;height:8px;background:#ffffff80;border-radius:9px;transition:width .28s}
+.viewerDots button[aria-current=true]:before{width:22px;background:#fff}
+.photoViewer[open]{--available:calc(100dvh - 190px - var(--safe-b) - env(safe-area-inset-top,0px))}
+@media(max-height:500px) and (orientation:landscape){.photoViewer[open]{--available:calc(100dvh - 78px)}.viewerBar strong{font-size:15px;max-height:26px}}
+.serviceDetail .detailIcon{margin-top:-43px;width:54px;height:54px;border-radius:15px}
+.serviceDetail h2{margin:12px 0}
+#about,#news,footer{overflow:clip}
+@keyframes softDim{from{background-color:transparent;backdrop-filter:blur(0)}to{background-color:#08213e94;backdrop-filter:blur(6px)}}
+@keyframes softClear{from{background-color:#08213e94;backdrop-filter:blur(6px)}to{background-color:transparent;backdrop-filter:blur(0)}}
+@keyframes introLine{from{opacity:0;translate:0 36px;clip-path:inset(0 0 100%)}to{opacity:1;translate:0 0;clip-path:inset(0 0 -22%)}}
+@media(prefers-reduced-motion:no-preference){
+ header .brand,header nav a,header .actions{animation:qaderRise .6s var(--ease-out) backwards}
+ header nav a:nth-child(2){animation-delay:.05s}
+ header nav a:nth-child(3){animation-delay:.1s}
+ header nav a:nth-child(4){animation-delay:.15s}
+ header nav a:nth-child(5){animation-delay:.2s}
+ header nav a:nth-child(6){animation-delay:.25s}
+ header .actions{animation-delay:.3s}
+ .copy h1 em{animation:introLine .85s .22s var(--ease-out) backwards}
+ .copy>p{animation-delay:.42s}.copy>.actions{animation-delay:.52s}
+ .hero>img{will-change:translate}
+ .enteredTitle .label:before,.enteredTitle .label:after{animation:qaderDraw .58s .28s var(--ease-out) backwards}
+ .person,.card{transition:transform .36s var(--ease-out),box-shadow .36s,border-color .36s}
+ dialog[open]:has(article):not(:has(#consult)){animation:none}
+ dialog[open]:has(article, #consult)::backdrop{animation:softDim .38s both}
+ dialog.closingDetail[open]:has(article, #consult)::backdrop{animation:softClear .28s forwards}
+ dialog.closingDetail{pointer-events:none}
+ #consult,#appointment,.receipt{animation:qaderRise .4s var(--ease-out) backwards}
+ .hero .actions .btn:hover,.serviceDetail .btn:hover{transform:translateY(-3px)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .person:hover,.card:hover{transform:translateY(-6px);box-shadow:0 16px 32px #10335414;border-color:#9ccfc8}
+}
+#navigation a:first-child:not([aria-current]):not(:hover){color:var(--ink)}
+#navigation a:first-child:not([aria-current]):after{display:none}
+#navigation a[aria-current]{color:var(--teal)}
+@media(min-width:1151px){#navigation a[aria-current]:after{content:"";position:absolute;bottom:0;inset-inline:0;height:3px;border-radius:4px;background:var(--teal)}}
+@media(max-width:1150px){#navigation a[aria-current]{background:#edf7f6}}
+/* Separators between neighbouring navigation links */
+#navigation{--link-gap:clamp(18px,1.65vw,28px);column-gap:var(--link-gap)}
+#navigation a{position:relative}
+#navigation a+a::before{content:"";position:absolute;inset-inline-start:calc(var(--link-gap) / -2);top:50%;transform:translateY(-50%);height:1em;width:1px;background:#8299a9;pointer-events:none}
+@media(min-width:1151px) and (max-width:1390px){#navigation{--link-gap:16px}}
+@media(max-width:1150px){#navigation{--link-gap:10px}}
+@media(max-width:1150px) and (min-height:501px){#navigation a:nth-child(odd)::before{display:none}}
+@media(max-width:1150px) and (max-height:500px){#navigation a:nth-child(3n+1)::before{display:none}}
+/* Keep gallery controls reachable without reducing the image to fit a long list. */
+.galleryDots,.viewerDots{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;overflow-y:hidden;justify-content:safe center;scrollbar-width:none;overscroll-behavior-x:contain}
+.galleryDots button,.photoViewer .viewerDots button{width:44px;height:44px;flex:0 0 44px}
+.galleryDots button:focus-visible,.viewerDots button:focus-visible{outline-offset:-4px}
+@media(max-width:500px){
+ .galleryDots:has(button:nth-child(7)),.viewerDots:has(button:nth-child(7)){display:grid;grid-template-columns:repeat(5,44px);max-height:88px;overflow-y:auto}
+ .galleryDots [aria-current=true]:before{width:26px}
+ .photoViewer[open]{--available:calc(100dvh - 230px - var(--safe-b) - env(safe-area-inset-top,0px))}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .photoViewer[open]{--available:calc(100dvh - 88px)}
+ .viewerDots:has(button:nth-child(7)){display:flex;max-height:44px}
+}
+@media(max-width:539px) and (max-height:500px){
+ #navigation a+a::before{display:none}
+}
