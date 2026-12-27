@@ -152,7 +152,7 @@ function startAssessment(n,origin){
  window.addEventListener('pagehide',erase,{once:true})
  modal.addEventListener('close',()=>{window.removeEventListener('pagehide',erase);erase()},{once:true})
  function screen(html){
-  root.innerHTML=`<strong class="assessName">${v(item.title)}</strong>${html}${clinical?`<small class="screenCredit" dir="auto">${v(item.copyright)}</small>`:''}`
+  root.innerHTML=`<strong class="assessName">${v(item.title)}</strong>${html}`
   const heading=root.querySelector('h2')
   heading.tabIndex=-1
   heading.focus({preventScroll:true})
@@ -213,7 +213,8 @@ function startAssessment(n,origin){
   screen(`<h2>${t('نتيجة فحص التوحد الأولي','Initial autism screening result')}</h2>
   <div class="assessAdvice" data-band="${band}"><h3>${heading} · <bdi dir="ltr">${score} / 20</bdi></h3><p>${advice}</p></div>
   <p>${notice}</p><p>${nextStep}</p>
-  <div class="assessActions"><button class="btn outline" data-back>${t('مراجعة الإجابات','Review answers')}</button><button class="btn outline" data-print>${t('طباعة','Print')}</button></div>`)
+  <div class="assessActions"><button class="btn outline" data-back>${t('مراجعة الإجابات','Review answers')}</button><button class="btn outline" data-print>${t('طباعة','Print')}</button></div>
+  <small class="screenCredit" dir="auto">${v(item.copyright)}</small>`)
   root.querySelector('[data-back]').onclick=()=>question(0)
   root.querySelector('[data-print]').onclick=()=>window.print()
  }
