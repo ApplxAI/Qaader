@@ -1369,3 +1369,7 @@ main>header .row{padding-block:6px}
 .domainReport h3{color:#166b64;font-size:18px;margin:18px 0 6px}
 .domainReport small{color:#475f70}
 @media print{.domainReport{break-inside:avoid}.assessmentFlow,.assessmentFlow section{overflow:visible!important;display:block!important;content-visibility:visible!important}}
+
+.screenCredit{display:block;margin-top:20px;padding-top:10px;border-top:1px solid #dce9e9;font-size:12px;line-height:1.6;color:#475f70;overflow-wrap:anywhere}
+.assessmentFlow [data-band=moderate]{background:#fff8e9;border-color:#b98017}
+.assessmentFlow [data-band=high]{background:#fff3ee;border-color:#b45527}

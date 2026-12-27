@@ -374,7 +374,7 @@ function assessmentReady(a){
 }
 function assessmentEditor(){
  return `<p>${t('اكتب أسئلة مباشرة عن سلوك الطفل. اختر الإجابة بالتكرار أو بنعم ولا وغير متأكد. لا تُحفظ الإجابات ولا تُحتسب درجة تشخيصية.','Ask about observable behaviors. Use frequency options or Yes, No and Unsure. No answers are stored or diagnostic scores calculated.')}</p>
- <div class="cmsActions">${cmsCheck('options.assessments',t('إظهار القسم','Show section'),d.options.assessments)}${cmsCheck('menu.assessments',t('في القائمة','In navigation'),d.menu.assessments)}
+ <div class="cmsActions">${mchatReady()?cmsCheck('options.mchat',t('إظهار فحص M-CHAT-R','Show M-CHAT-R'),d.options.mchat!==false):''}${cmsCheck('options.assessments',t('إظهار القسم','Show section'),d.options.assessments)}${cmsCheck('menu.assessments',t('في القائمة','In navigation'),d.menu.assessments)}
  <button class="btn" onclick="addAssessment()">${i('plus')}${t('إضافة استبيان','Add questionnaire')}</button></div>
  <details class="cmsCopy"><summary>${t('نصوص القسم والقائمة','Section and menu text')}</summary>${pair('navigation.assessments','اسم الرابط','Navigation label')}${copyFields('assessments')}</details>
  ${d.assessments.map((a,n)=>{
