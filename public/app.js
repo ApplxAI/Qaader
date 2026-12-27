@@ -77,6 +77,7 @@ ${phones().length?`<div class="phoneStrip"><div class="wrap"><span>${copyText('h
 ${gallerySection()}
 <section id="services" class="wrap pad"><div class="heading"><div class="label">${copyText('services_what_we_offer')}</div><h2>${copyText('services_rehabilitation_services')}</h2><p class="rehabIntro">${copyText('services_at_qader_we_tailor_programs_to_each_child_')}</p></div>
 <div class="grid">${publishedItems('services').map((a,n)=>`<button class="card" onclick="details('services',${n})"><span class="symbol">${i(a.icon)}</span><strong>${v(a.title)}</strong>${modeBadges(a)}<span class="desc">${e(a.summary?.[en]||a.body[en])}</span><span class="more">${copyText('services_learn_more')}${arr()}</span></button>`).join('')}</div></section>
+${assessmentsSection()}
 <section id="about"><div class="wrap pad split"><div><div class="label">${copyText('about_about_us')}</div><h2>${v(d.name)}</h2></div><p>${v(d.about)}</p></div></section>
 ${teamSection(visible)}
 ${courseSection()}

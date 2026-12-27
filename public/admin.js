@@ -2,6 +2,7 @@ let version,draft,dirty=false,tab=0,timer
 const tabs=[['الرئيسية','Homepage','layout-dashboard'],['الخدمات','Services','blocks'],['الأخبار','News','newspaper'],['التواصل','Contact','settings'],['الفريق','Team','users'],['الحجوزات','Bookings','calendar-days'],['معرض الصور','Gallery','images'],['ريلز','Reels','clapperboard'],['الدورات التدريبية','Courses','book-open']]
 tabs.push(['التذييل','Footer','layout-dashboard'])
 tabs.push(['الأقسام والقائمة','Layout & menu','menu'],['نصوص الموقع','Site text','pencil'],['الأدوات والتجهيزات','Equipment','blocks'])
+tabs.push(['التقييمات الإلكترونية','Online assessments','clipboard-list'])
 function toast(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',4400)}
 async function api(action,password){
 try{
@@ -97,7 +98,7 @@ function addItem(k){d[k].unshift({title:['',''],body:['',''],...(k==='news'?{dat
 function moveItem(k,n){d[k].splice(n-1,0,d[k].splice(n,1)[0]);change();dashboard()}
 function removeItem(k,n){
  const item=d[k][n],team=k==='team',canHide=team&&item.visible
- const title=k==='customSections'?t('حذف القسم ومحتواه؟','Delete section and its contents?'):k==='equipment'?t('حذف الأداة؟','Delete item?'):k==='courses'?t('حذف الدورة؟','Delete course?'):k==='reels'?t('حذف الريل من الموقع؟','Remove this reel?'):k==='gallery'?t('حذف الصورة من المعرض؟','Delete this gallery photo?'):team?t('حذف عضو من الفريق؟','Remove team member?'):k==='services'?t('حذف الخدمة؟','Delete service?'):t('حذف الخبر؟','Delete post?')
+ const title=k==='assessments'?t('حذف الاستبيان؟','Remove questionnaire?'):k==='customSections'?t('حذف القسم ومحتواه؟','Delete section and its contents?'):k==='equipment'?t('حذف الأداة؟','Delete item?'):k==='courses'?t('حذف الدورة؟','Delete course?'):k==='reels'?t('حذف الريل من الموقع؟','Remove this reel?'):k==='gallery'?t('حذف الصورة من المعرض؟','Delete this gallery photo?'):team?t('حذف عضو من الفريق؟','Remove team member?'):k==='services'?t('حذف الخدمة؟','Delete service?'):t('حذف الخبر؟','Delete post?')
  const label=team?v(item.specialty):v(item.title)||t('بدون عنوان','Untitled')
  const dlg=document.createElement('dialog')
  dlg.className='removeDialog'
@@ -143,7 +144,7 @@ main.style.removeProperty('--teal');main.style.removeProperty('--ink')
 stopGallery()
 stopMedia()
 if(!d){main.innerHTML=`<div class="desk login"><form class="panel" onsubmit="event.preventDefault();api('login',this.elements.pw.value)">${brand()}<h2>${t('تسجيل الدخول','Sign in')}</h2><label>${t('كلمة المرور','Password')}<input name="pw" type="password" required autocomplete="current-password"></label><div class="actions"><button class="btn">${t('دخول','Sign in')}</button><button type="button" class="lang" onclick="language()">${t('English','العربية')}</button></div></form></div>`;return}
-let html=tab===12?equipmentEditor():tab===11?wordsEditor():tab===10?layoutEditor():tab===9?footerEditor():tab===8?coursesPanel():tab===7?reelPanel():tab===6?galleryEditor():tab===5?'<div id="calendar">'+t('جارٍ التحميل…','Loading…')+'</div>':tab===4?teamEditor():tab===0?pair('name','اسم المؤسسة','Name')+pair('tag','التعريف','Tagline')+pair('kicker','النص العلوي','Location line')+pair('title','العنوان','Headline')+pair('accent','السطر الملوّن','Accent line')+pair('intro','المقدمة','Introduction',true)+pair('about','من نحن','About',true)+upload('hero',t('صورة الغلاف','Cover image'),d.hero)+upload('logo',t('الشعار','Logo'),d.logo)+pair('pageTitle','عنوان تبويب المتصفح (اختياري)','Browser title (optional)'):tab===3?pair('address','العنوان','Address')+field('phone',t('الهاتف الأول','Primary phone'),false,'tel')+field('phone2',t('الهاتف الثاني','Second phone'),false,'tel')+field('email',t('البريد الإلكتروني','Email'),false,'email')+field('whatsapp',t('واتساب للتواصل السريع (الرقم مع كود الدولة، اتركه فارغًا لماسنجر)','WhatsApp with country code. Leave blank for Messenger'))+field('messenger','Messenger',false,'url')+field('facebook','Facebook',false,'url')+field('instagram','Instagram',false,'url')+mapEditor():tab===1?servicesPanel():collection('news')
+let html=tab===13?assessmentEditor():tab===12?equipmentEditor():tab===11?wordsEditor():tab===10?layoutEditor():tab===9?footerEditor():tab===8?coursesPanel():tab===7?reelPanel():tab===6?galleryEditor():tab===5?'<div id="calendar">'+t('جارٍ التحميل…','Loading…')+'</div>':tab===4?teamEditor():tab===0?pair('name','اسم المؤسسة','Name')+pair('tag','التعريف','Tagline')+pair('kicker','النص العلوي','Location line')+pair('title','العنوان','Headline')+pair('accent','السطر الملوّن','Accent line')+pair('intro','المقدمة','Introduction',true)+pair('about','من نحن','About',true)+upload('hero',t('صورة الغلاف','Cover image'),d.hero)+upload('logo',t('الشعار','Logo'),d.logo)+pair('pageTitle','عنوان تبويب المتصفح (اختياري)','Browser title (optional)'):tab===3?pair('address','العنوان','Address')+field('phone',t('الهاتف الأول','Primary phone'),false,'tel')+field('phone2',t('الهاتف الثاني','Second phone'),false,'tel')+field('email',t('البريد الإلكتروني','Email'),false,'email')+field('whatsapp',t('واتساب للتواصل السريع (الرقم مع كود الدولة، اتركه فارغًا لماسنجر)','WhatsApp with country code. Leave blank for Messenger'))+field('messenger','Messenger',false,'url')+field('facebook','Facebook',false,'url')+field('instagram','Instagram',false,'url')+mapEditor():tab===1?servicesPanel():collection('news')
 main.innerHTML=`<div class="desk"><div class="row wrap">${brand()}<div class="actions">${lang()}<button onclick="if(dirty)confirmAction('logout',()=>{dirty=false;api('logout')});else api('logout')">${i('log-out')} ${t('خروج','Logout')}</button></div></div>
 <div class="workspace wrap"><aside><h3>${t('لوحة التحكم','Dashboard')}</h3>${tabs.map(([a,b,k],n)=>`<button class="${tab===n?'selected':''}" onclick="if(location.hash)history.replaceState(null,\'\',location.pathname);tab=${n};dashboard();scrollTo(0,0)">${i(k)} ${t(a,b)}</button>`).join('')}</aside>
 <div class="panel"><div class="row"><h2>${t(...tabs[tab])}</h2><span id="status">${dirty?t('تعديلات غير محفوظة','Unsaved changes'):draft?t('مسودة محفوظة','Saved draft'):t('منشور','Published')}</span></div>${html}
@@ -152,7 +153,7 @@ if(tab===7)syncReels()
 if(tab===5){$('#status').hidden=true;$('.tools').hidden=true;loadCalendar().then(()=>{if(reloadPosition)restorePosition()})}
 else if(reloadPosition)restorePosition()
 }
-if(admin){if(['#layout','#texts','#equipment'].includes(location.hash)){tab=10+['#layout','#texts','#equipment'].indexOf(location.hash);reloadPosition=null}else if(location.hash==='#footer'){tab=9;reloadPosition=null}else if(location.hash==='#courses'){tab=8;reloadPosition=null}else if(location.hash==='#reels'){tab=7;reloadPosition=null}else if(Number.isInteger(reloadPosition?.tab)&&tabs[reloadPosition.tab])tab=reloadPosition.tab;api('state');window.onbeforeunload=ev=>{if(dirty){ev.preventDefault();ev.returnValue=true}}}
+if(admin){if(['#layout','#texts','#equipment','#assessments'].includes(location.hash)){tab=10+['#layout','#texts','#equipment','#assessments'].indexOf(location.hash);reloadPosition=null}else if(location.hash==='#footer'){tab=9;reloadPosition=null}else if(location.hash==='#courses'){tab=8;reloadPosition=null}else if(location.hash==='#reels'){tab=7;reloadPosition=null}else if(Number.isInteger(reloadPosition?.tab)&&tabs[reloadPosition.tab])tab=reloadPosition.tab;api('state');window.onbeforeunload=ev=>{if(dirty){ev.preventDefault();ev.returnValue=true}}}
 
 
 
@@ -189,7 +190,7 @@ function copyFields(group){
  }).join('')
 }
 function wordsEditor(){
- const groups={home:defaultNavigation.home,services:defaultNavigation.services,booking:['نموذج الحجز','Booking form'],gallery:defaultNavigation.gallery,about:defaultNavigation.about,team:defaultNavigation.team,courses:defaultNavigation.courses,equipment:defaultNavigation.equipment,reels:defaultNavigation.reels,news:defaultNavigation.news,contact:defaultNavigation.contact,common:['نصوص عامة','General']}
+ const groups={assessments:defaultNavigation.assessments,home:defaultNavigation.home,services:defaultNavigation.services,booking:['نموذج الحجز','Booking form'],gallery:defaultNavigation.gallery,about:defaultNavigation.about,team:defaultNavigation.team,courses:defaultNavigation.courses,equipment:defaultNavigation.equipment,reels:defaultNavigation.reels,news:defaultNavigation.news,contact:defaultNavigation.contact,common:['نصوص عامة','General']}
  return '<p>'+t('اختر القسم لتعديل عناوينه ونصوصه وأزراره بالعربية والإنجليزية.','Choose a section to edit its headings, text and buttons in both languages.')+'</p>'+Object.entries(groups).map(([k,title])=>'<details class="cmsCopy"><summary>'+v(title)+'</summary>'+copyFields(k)+'</details>').join('')
 }
 function mapEditor(){
@@ -213,6 +214,7 @@ function contentValid(){
  let message=''
  if(!valid(d.map.latitude,-90,90)||!valid(d.map.longitude,-180,180)||!valid(d.map.zoom,1,21)){tab=3;message=t('راجع الإحداثيات ومستوى التكبير','Check coordinates and zoom')}
  else if(!valid(d.gallerySeconds,2,60)){tab=10;message=t('مدة عرض الصورة بين 2 و60 ثانية','Set gallery duration between 2 and 60 seconds')}
+ else if(d.assessments.some(a=>a.visible&&!assessmentReady(a))){tab=13;message=t('راجع العمر والأسئلة والنصوص باللغتين وروابط HTTPS للتقييمات الظاهرة.','Check ages, questions, translations and HTTPS links for visible assessments.')}
  else if(d.equipment.some(x=>x.visible&&!x.title.every(y=>y.trim()))){tab=12;message=t('أكمل أسماء الأدوات الظاهرة باللغتين','Enter both names for each visible item')}
  else if(Object.keys(defaultNavigation).some(key=>d.menu[key]&&!d.navigation[key].every(s=>s.trim()))){tab=10;message=t('أكمل أسماء الروابط باللغتين','Complete menu labels in both languages')}
  if(message){dashboard();toast(message);return false}
@@ -362,4 +364,57 @@ function setupBookingFilters(box,rows,previous){
   fields.query.focus()
  }
  apply()
+}
+
+function assessmentReady(a){
+ const complete=pair=>pair.every(s=>s.trim())
+ return [a.min,a.max].every(x=>/^\d{1,3}$/.test(x))&&+a.min<=+a.max&&a.questions.length&&
+ [a.title,a.intro,a.guidance,...a.questions].every(complete)&&
+ a.url.every((url,k)=>!url.trim()||(/^https:\/\//i.test(url.trim())&&sectionUrl(url)&&a.resource[k].trim()))
+}
+function assessmentEditor(){
+ return `<p>${t('اكتب أسئلة تساعد الأسرة على تحديد ما تود مناقشته. يختار ولي الأمر نعم أو لا أو غير متأكد. لا تُحتسب درجة تشخيصية ولا تُحفظ الإجابات.','Ask which topics families wish to discuss. Answers are Yes, No or Unsure. No diagnostic score is calculated and answers are not stored.')}</p>
+ <div class="cmsActions">${cmsCheck('options.assessments',t('إظهار القسم','Show section'),d.options.assessments)}${cmsCheck('menu.assessments',t('في القائمة','In navigation'),d.menu.assessments)}
+ <button class="btn" onclick="addAssessment()">${i('plus')}${t('إضافة استبيان','Add questionnaire')}</button></div>
+ <details class="cmsCopy"><summary>${t('نصوص القسم والقائمة','Section and menu text')}</summary>${pair('navigation.assessments','اسم الرابط','Navigation label')}${copyFields('assessments')}</details>
+ ${d.assessments.map((a,n)=>{
+ const p='assessments.'+n
+ return `<div class="assessmentEdit"><details id="assessmentEdit${n}"><summary>${v(a.title)||t('استبيان جديد','New questionnaire')} · ${a.questions.length}</summary>
+ ${pair(p+'.title','العنوان','Title')}${pair(p+'.intro','الوصف','Description',true)}
+ <div class="pair">${field(p+'.min',t('العمر الأدنى بالشهور','Minimum age in months'),false,'number')}${field(p+'.max',t('العمر الأقصى بالشهور','Maximum age in months'),false,'number')}</div>
+ ${pair(p+'.guidance','توجيه الأسرة في الملخص','Summary guidance',true)}
+ ${cmsCheck(p+'.booking',t('إظهار زر حجز الاستشارة','Offer booking'),a.booking)}
+ <details><summary>${t('مصدر خارجي اختياري','Optional external resource')}</summary>
+ ${pair(p+'.resource','نص الرابط','Link label')}${field(p+'.url.0','رابط النسخة العربية (HTTPS)')}${field(p+'.url.1','English URL (HTTPS)')}</details>
+ <h3>${t('الأسئلة','Questions')}</h3>
+ ${a.questions.map((q,j)=>`<div class="assessmentQuestion">${pair(p+'.questions.'+j,'سؤال '+(j+1),'Question '+(j+1),true)}
+ <div class="cmsActions">${[-1,1].map(step=>`<button type="button" aria-label="${step===1?t('لأسفل','Down'):t('لأعلى','Up')}" ${a.questions[j+step]?'':'disabled'} onclick="editQuestion(${n},${j},${step})">${i(step===1?'chevron-down':'chevron-up')}</button>`).join('')}
+ <button class="danger" onclick="editQuestion(${n},${j},0)">${i('trash-2')}${t('حذف السؤال','Remove question')}</button></div></div>`).join('')}
+ <button class="btn outline" onclick="editQuestion(${n},-1,0)">${i('plus')}${t('إضافة سؤال','Add question')}</button></details>
+ <div class="cmsActions">${cmsCheck(p+'.visible',t('ظاهر','Visible'),a.visible)}${cmsMove('assessments',n)}
+ <button class="danger" onclick="removeItem('assessments',${n})">${i('trash-2')}${t('حذف','Remove')}</button></div></div>`
+ }).join('')}`
+}
+function openAssessmentEdit(n,j){
+ change();dashboard()
+ const editor=$('#assessmentEdit'+n)
+ editor.open=true
+ const target=editor.querySelectorAll('.assessmentQuestion')[j]||editor
+ target.scrollIntoView({block:'center',behavior:'instant'})
+ target.querySelector('input,textarea')?.focus({preventScroll:true})
+}
+function addAssessment(){
+ d.assessments.unshift({visible:true,booking:true,min:'',max:'',title:['',''],intro:['',''],guidance:['',''],resource:['',''],url:['',''],questions:[['','']]})
+ openAssessmentEdit(0)
+}
+function editQuestion(n,j,step){
+ const questions=d.assessments[n].questions
+ if(j===-1){questions.push(['','']);openAssessmentEdit(n,questions.length-1);return}
+ if(step){questions.splice(j+step,0,questions.splice(j,1)[0]);openAssessmentEdit(n,j+step);return}
+ const dlg=document.createElement('dialog')
+ dlg.className='removeDialog'
+ dlg.innerHTML=`<div class="removeBody"><h2>${t('حذف السؤال؟','Remove question?')}</h2><p>${v(questions[j])}</p></div><form method="dialog" class="removeChoices"><button class="btn removeYes" value="yes">${t('حذف','Remove')}</button><button class="btn outline" value="no" autofocus>${t('إلغاء','Cancel')}</button></form>`
+ document.body.append(dlg)
+ dlg.onclose=()=>{dlg.remove();if(dlg.returnValue==='yes'){questions.splice(j,1);openAssessmentEdit(n,Math.min(j,questions.length-1))}}
+ dlg.showModal()
 }

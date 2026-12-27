@@ -104,7 +104,7 @@ if(path==='/api/slots')return send(200,{deliveryModes:true,slots:appointments.av
 if(path==='/api/social-feed')return send(200,social.items(db.live.reels||[]))
 if(path==='/api/site'){
  const site={...db.live,synced:social.items(db.live.reels||[]),reels:(db.live.reels||[]).filter(r=>r.visible)}
- for(const key of ['services','news','equipment','courses','team','gallery','customSections']){
+ for(const key of ['services','news','equipment','assessments','courses','team','gallery','customSections']){
   if(Array.isArray(site[key]))site[key]=site[key].filter(item=>item.visible!==false)
  }
  return send(200,site)

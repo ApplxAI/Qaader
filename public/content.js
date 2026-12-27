@@ -1,4 +1,5 @@
 const defaultNavigation={
+ assessments:['التقييمات الإلكترونية','Online assessments'],
  "home": [
   "الرئيسية",
   "Home"
@@ -115,6 +116,11 @@ const defaultEquipment=[
  }
 ]
 const defaultCopy={
+ assessments_title:['التقييمات الإلكترونية','Online assessments'],
+ assessments_label:['دليل الأسرة','Family guide'],
+ assessments_intro:['استبيانات إرشادية تساعد الأسرة على وصف ما تلاحظه. لا تغني عن التقييم المتخصص.','Guided questionnaires to organize family observations. They do not replace a professional assessment.'],
+ assessments_start:['ابدأ الاستبيان','Start questionnaire'],
+ assessments_summary:['ملخص الملاحظات','Observation summary'],
  "common_qader_foundation": [
   "مؤسسة قادر",
   "Qader Foundation"
@@ -501,7 +507,7 @@ const rawCopy=id=>d?.copy?.[id]?.[en]??defaultCopy[id][en]
 const copyText=id=>e(rawCopy(id))
 const publishedItems=k=>d[k].filter(x=>x.visible!==false)
 const galleryDelay=()=>Math.max(2,Math.min(60,+d.gallerySeconds||5))*1000
-const sectionKeys=['gallery','services','about','team','courses','equipment','reels','news']
+const sectionKeys=['gallery','services','assessments','about','team','courses','equipment','reels','news']
 const optionsList={
  contactInfo:['قسم التواصل','Contact details'],hero:['الغلاف الرئيسي','Hero'],strip:['شريط الهواتف العلوي','Phone strip'],booking:['أزرار حجز الاستشارة','Booking buttons'],explore:['زر اكتشف خدماتنا','Explore services button'],map:['الخريطة والاتجاهات والمشاركة','Map, directions and sharing'],Facebook:['زر فيسبوك','Facebook button'],Instagram:['زر إنستجرام','Instagram button'],whatsapp:['واتساب العائم','Floating WhatsApp'],messenger:['ماسنجر العائم','Floating Messenger'],call:['زر اتصال الجوال','Mobile call button'],top:['العودة للأعلى','Back to top'],teamHelp:['بطاقة التواصل مع الفريق','Ask our team card'],autoplay:['تشغيل المعرض تلقائيًا','Gallery autoplay']}
 function initContent(data){
@@ -517,6 +523,8 @@ function initContent(data){
  data.navigation={...structuredClone(defaultNavigation),...data.navigation}
  data.menu={...Object.fromEntries(Object.keys(defaultNavigation).map(k=>[k,k!=='gallery'])),...data.menu}
  data.options={...Object.fromEntries([...sectionKeys,...Object.keys(optionsList)].map(k=>[k,true])),...data.options}
+ data.assessments??=[familyChecklist()]
+ if(data.order&&!data.order.includes('assessments'))data.order.splice(data.order.indexOf('services')+1,0,'assessments')
  data.customSections??=[]
  const keys=new Set([...sectionKeys,...data.customSections.map(s=>s.id).filter(id=>/^section-[a-f0-9]{24}$/.test(id))])
  data.order=[...new Set([...(data.order||[]),...keys])].filter(k=>keys.has(k))

@@ -1301,3 +1301,56 @@ main>header .row{padding-block:6px}
  #calendar .bookingFilters{grid-template-columns:minmax(0,1fr)}
  #calendar .bookingQuery{grid-column:auto}
 }
+
+#assessments{background:#f2f8f7}
+#assessments .heading h2{margin-bottom:12px}
+#assessments .heading p{max-width:680px;margin:0 auto 26px}
+.assessmentCards{display:grid;gap:18px;max-width:960px;margin:auto}
+.assessmentCard{display:flex;gap:clamp(18px,3vw,40px);padding:clamp(20px,3vw,38px);background:white;border:1px solid #d4e8e5;border-radius:22px;align-items:center;box-shadow:0 8px 28px #12345408}
+.assessMark{display:grid;place-items:center;flex:none;width:102px;aspect-ratio:1;border-radius:32px;background:#e4f5f0;color:var(--teal);position:relative}
+.assessMark:after{content:'';position:absolute;top:4px;inset-inline-end:3px;background:#efac33;width:16px;height:16px;border:4px solid white;border-radius:50%}
+.assessMark svg{width:50%;height:50%}
+.assessmentCard h3{font-size:clamp(21px,2vw,29px);margin:10px 0 4px;color:var(--ink)}
+.assessmentCard p{margin:0;max-width:70ch}
+.assessMeta,.assessActions,.answerSet,.assessTotals{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.assessMeta,.assessName,.assessmentLink{color:#116d64;font-size:15px;font-weight:700}
+.assessMeta span+span{border-inline-start:1px solid #a6c7c5;padding-inline-start:12px}
+.assessActions{margin-top:20px;gap:14px 20px}
+.assessmentLink{text-decoration:underline;text-underline-offset:5px;overflow-wrap:anywhere}
+.assessmentFlow,.assessmentCard,.assessmentEdit{min-width:0;overflow-wrap:anywhere}
+.assessmentFlow h2{font-size:clamp(20px,3vw,26px);margin:12px 0;line-height:1.65;outline:none}
+.assessmentFlow .assessName{display:block;padding-inline-end:42px;margin-bottom:18px}
+.assessmentFlow progress{width:100%;height:10px;accent-color:var(--teal);margin:12px 0}
+.assessAge{display:grid;gap:10px}
+.assessAge input{font-size:17px;width:100%;padding:10px 14px;border:1px solid #b2cdd1;border-radius:12px}
+#ageError{color:#a23136}
+.answerSet button,.assessTotals span{flex:1;min-width:85px;text-align:center;border:1px solid #ccdfdf;background:#f8fbfb;border-radius:14px;padding:12px 8px;min-height:48px;color:#173454;font-weight:700}
+.answerSet button[aria-pressed=true]{background:#156f67;color:white;border-color:#156f67}
+.assessmentFlow .assessActions .btn{margin:0}
+.assessmentFlow button:disabled{opacity:.5;cursor:not-allowed}
+.assessTotals b{display:block;color:#176e64;font-size:22px}
+.assessmentFlow li{padding:8px 0;border-bottom:1px solid #dce9e9}
+.assessmentFlow li b{color:#12685e}
+.assessAdvice{background:#eef8f5;border-radius:12px;padding:14px;border-inline-start:4px solid var(--teal)}
+.assessmentEdit,.assessmentQuestion{border:1px solid #d3e5e5;border-radius:14px;padding:14px;margin:16px 0}
+.assessmentQuestion{background:#f4f9fa}
+.assessmentEdit summary{cursor:pointer;color:#183655;font-weight:700;padding:10px 0}
+.assessmentEdit .cmsActions{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+@media(max-width:650px){
+ .assessmentCard{flex-direction:column;align-items:stretch}
+ .assessMark{width:62px;border-radius:18px}
+ .assessMark:after{width:11px;height:11px;border-width:2px}
+ .assessmentCard .assessActions{flex-direction:column;align-items:stretch;text-align:center}
+ .answerSet,.assessTotals{gap:6px}
+ .answerSet button,.assessTotals span{min-width:68px;font-size:14px}
+ .assessmentFlow .assessActions>*{flex:auto;justify-content:center}
+ .assessmentEdit,.assessmentQuestion{padding:10px}
+}
+@media print{
+ body:has(dialog[open] .assessmentFlow){overflow:visible!important;height:auto!important}
+ body:has(dialog[open] .assessmentFlow)>:not(dialog){display:none!important}
+ dialog[open]:has(.assessmentFlow){position:static!important;inset:auto!important;overflow:visible!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;box-shadow:none!important;padding:0!important}
+ dialog:has(.assessmentFlow)::backdrop{background:white}
+ dialog:has(.assessmentFlow) .close,.assessmentFlow .assessActions{display:none!important}
+ .assessmentFlow li{break-inside:avoid}
+}
