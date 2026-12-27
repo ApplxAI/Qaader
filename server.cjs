@@ -18,6 +18,15 @@ function validLink(value){
 const zlib=require('node:zlib')
 const types={html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',png:'image/png',webp:'image/webp',woff2:'font/woff2'}
 const assets=new Map()
+// Hostinger can serve static assets directly with a week-long cache lifetime.
+// Include every referenced asset version in the HTML validator as well.
+const assetVersions=new Map()
+for(const name of fs.readdirSync('public').sort()){
+ if(!/^[a-z0-9]+\.(js|css|woff2)$/.test(name))continue
+ const hash=crypto.createHash('sha256').update(fs.readFileSync('public/'+name)).digest('hex').slice(0,16)
+ assetVersions.set('/'+name,hash)
+}
+const pageVersion=crypto.createHash('sha256').update(JSON.stringify([...assetVersions])).digest('hex').slice(0,16)
 function acceptsGzip(req){
  return /(?:^|,)\s*gzip\s*(?:,|$|;\s*q=(?:1(?:\.0*)?|0\.\d*[1-9]\d*)\s*(?:,|$))/i.test(req.headers['accept-encoding']||'')
 }
@@ -33,7 +42,7 @@ function sendAsset(req,res,path,admin){
  }
  const text=['html','css','js'].includes(ext),gzip=text&&acceptsGzip(req)
  const key=file+(admin?':admin':'')+(gzip?':gzip':'')
- const tag='"'+[ext,stat.size,stat.mtimeMs,admin?1:0,gzip?1:0].join('-')+'"'
+ const tag='"'+[ext,stat.size,stat.mtimeMs,admin?1:0,gzip?1:0,ext==='html'?pageVersion:''].join('-')+'"'
  res.setHeader('Content-Type',types[ext])
  res.setHeader('Cache-Control',admin?'no-store':text?'no-cache':'public, max-age=86400')
  res.setHeader('ETag',tag)
@@ -54,6 +63,8 @@ function sendAsset(req,res,path,admin){
  if(item?.tag!==tag){
   let content=fs.readFileSync(file,'utf8')
   if(ext==='html'&&!admin)content=content.replace(/<script defer src="\/(?:services|admin)\.js"><\/script>/g,'')
+  if(ext==='html')content=content.replace(/(src|href)="(\/[a-z0-9]+\.(?:js|css|woff2))"/g,
+   (match,attr,url)=>assetVersions.has(url)?attr+'="'+url+'?v='+assetVersions.get(url)+'"':match)
   item={tag,body:gzip?zlib.gzipSync(content):Buffer.from(content)}
   assets.set(key,item)
  }
