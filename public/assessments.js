@@ -1,9 +1,9 @@
 // Family observations only. No clinical scoring and no transmission of answers.
 function familyChecklist(){
  return {
-  visible:true,booking:true,frequency:true,min:'16',max:'30',
-  title:['ملاحظات الوالدين عن سلوك الطفل','Parent observations of daily behavior'],
-  intro:['سجّل تكرار السلوك في ثمانية محاور تشمل التواصل واللعب والحواس والمشاركة اليومية. الملخص مخصص للنقاش مع المختص، ولا ينتج درجة فحص.','Record observations across eight areas including communication, play, sensory responses and everyday participation. This summary is for discussion, not a screening score.'],
+  visible:true,booking:true,frequency:true,min:'',max:'',
+  title:['استبيان الوالدين لملاحظة مؤشرات التوحد','Parent questionnaire on autism-related behaviors'],
+  intro:['أجب عن أسئلة حول سلوك طفلك في مواقف يومية، مثل الاستجابة لاسمه واللعب مع الآخرين وتكرار الحركات. بعد آخر سؤال ستظهر لك إجاباتك موزّعة على ثمانية محاور.','Answer questions about everyday behavior, including responding to a name, playing with others and repetitive movements. See a summary across eight areas after the last question.'],
   guidance:['تختلف المهارات بحسب عمر الطفل. اذكر للطبيب أمثلة على ما يحدث، ومتى يحدث، وكيف يؤثر على مشاركة الطفل في يومه.','Skills vary with age. Tell your doctor what happens, when it happens and how it affects everyday activities.'],
   resource:['',''],url:['',''],domains:[["الاستجابة والتبادل الاجتماعي","Social responses"],["الانتباه المشترك والإشارات","Shared attention and gestures"],["فهم الكلام والتعبير","Understanding and expression"],["اللعب والتقليد","Play and imitation"],["الحركات والاهتمامات المتكررة","Repeated movements and interests"],["المرونة والانتقال بين الأنشطة","Flexibility and transitions"],["الاستجابات الحسية","Sensory responses"],["المشاركة اليومية واحتياج المساعدة","Daily participation and help"]],questions:[["هل يلتفت طفلك أو يردّ عندما يناديه أحد باسمه في مكان هادئ؟","When called by name in a quiet place, does your child turn or respond?","0"],
   ["هل يبتسم لك عندما تبتسم له أثناء اللعب؟","Does your child smile back when you smile during play?","0"],
@@ -54,9 +54,9 @@ function assessmentLink(item){
  return `<a class="assessmentLink" target="_blank" rel="noopener noreferrer" href="${e(url)}">${v(item.resource)} ↗</a>`
 }
 function assessmentsSection(){
- const items=scoreGuideCard()+d.assessments.map((item,n)=>item.visible&&item.questions.length?`<article class="assessmentCard">
+ const items=d.assessments.map((item,n)=>item.visible&&item.questions.length?`<article class="assessmentCard">
  <div class="assessMark">${i('clipboard-list')}</div>
- <div><div class="assessMeta"><span><bdi dir="ltr">${e(item.min)}–${e(item.max)}</bdi> ${t('شهرًا','months')}</span><span>${item.questions.length} ${t(item.questions.length>2&&item.questions.length<=10?'أسئلة':'سؤال',item.questions.length===1?'question':'questions')}</span></div>
+ <div><div class="assessMeta"><span>${item.max===''?t('العمر مفتوح','All ages'):`<bdi dir="ltr">${e(item.min)}–${e(item.max)}</bdi> ${t('شهرًا','months')}`}</span><span>${item.questions.length} ${t(item.questions.length>2&&item.questions.length<=10?'أسئلة':'سؤال',item.questions.length===1?'question':'questions')}</span></div>
  <h3>${v(item.title)}</h3><p>${v(item.intro)}</p>
  <div class="assessActions"><button class="btn" onclick="startAssessment(${n},this)">${copyText('assessments_start')} ${arr()}</button>${assessmentLink(item)}</div></div>
  </article>`:'').join('')
@@ -67,10 +67,11 @@ function assessmentsSection(){
 function startAssessment(n,origin){
  const item=d.assessments[n],questions=item.questions,answers=[]
  const group=q=>item.domains?.[q[2]]?v(item.domains[q[2]]):''
- let loss=''
+ let loss='',years='',months=''
  const labels=item.frequency?[t('غالبًا','Often'),t('أحيانًا','Sometimes'),t('لم ألاحظ ذلك','Never observed'),t('لم تتح لي فرصة الملاحظة','No opportunity to observe')]:[t('نعم','Yes'),t('لا','No'),t('غير متأكد','Unsure')]
  const notice=t('هذا استبيان إرشادي لتنظيم الملاحظات، ولا يشخّص التوحد أو يحدّد احتماله أو شدته.','This reflection guide organizes observations. It cannot diagnose autism or determine its likelihood or severity.')
  const privacy=t('لا نرسل العمر أو الإجابات للخادم. تُمسح عند إغلاق الاستبيان.','Age and answers stay in this window and are cleared when you close it.')
+ if(item.frequency)labels.push(t('لا ينطبق على عمر طفلي','Not applicable at this age'))
  const consult=()=>item.booking?bookButton():''
  const nextStep=t('إذا كان نمو طفلك يقلقك، أو فقد مهارة كان يستخدمها، تحدّث مع طبيب الأطفال دون انتظار.','If you are concerned about your child’s development or they have lost a skill, talk to their doctor promptly.')
  show('<article class="assessmentFlow"></article>')
@@ -86,17 +87,27 @@ function startAssessment(n,origin){
   modal.scrollTop=0
  }
  function age(){
-  screen(`<h2>${t('كم عمر طفلك بالشهور؟','How old is your child in months?')}</h2>
+  screen(`<h2>${t('كم عمر طفلك؟','How old is your child?')}</h2>
   <p>${notice}</p><form class="assessAge" autocomplete="off">
-  <label>${t('العمر بالشهور','Age in months')}<input inputmode="numeric" maxlength="3" aria-describedby="ageError" placeholder="${t('مثال ٢٤','Example 24')}"></label>
+  <div class="ageParts">
+   <label>${t('السنوات','Years')}<input name="years" inputmode="numeric" value="${years}" aria-describedby="ageError" placeholder="0"></label>
+   <label>${t('الشهور','Months')}<input name="months" inputmode="numeric" value="${months}" aria-describedby="ageError" placeholder="0–11"></label>
+  </div>
   ${item.domains?`<label>${t('هل فقد طفلك مهارة كان يستخدمها من قبل مثل كلمة أو إشارة؟','Has your child lost a skill they previously used, such as a word or gesture?')}<select name="loss"><option value="">${t('اختر إن رغبت','Optional')}</option><option value="yes">${t('نعم','Yes')}</option><option value="no">${t('لا','No')}</option><option value="unsure">${t('غير متأكد','Unsure')}</option></select></label>`:''}
   <div id="ageError" role="alert"></div><small>${privacy}</small>
   <button class="btn">${t('متابعة','Continue')} ${arr()}</button></form>`)
-  root.querySelector('form').onsubmit=ev=>{
+  const form=root.querySelector('form')
+  if(form.elements.loss)form.elements.loss.value=loss
+  form.onsubmit=ev=>{
    ev.preventDefault()
-   const field=root.querySelector('input'),value=field.value.trim().replace(/[٠-٩۰-۹]/g,c=>c.charCodeAt(0)%16)
-   if(!/^[0-9]{1,3}$/.test(value)){root.querySelector('#ageError').textContent=t('أدخل العمر بالشهور بالأرقام.','Enter the age in whole months.');field.focus();return}
-   if(+value<+item.min||+value>+item.max){
+   const digits=field=>field.value.trim().replace(/[٠-٩۰-۹]/g,c=>c.charCodeAt(0)%16)
+   const y=digits(form.elements.years),m=digits(form.elements.months)
+   function error(field,message){root.querySelector('#ageError').textContent=message;field.focus()}
+   if((!y&&!m)||!/^\d*$/.test(y)||!Number.isSafeInteger(+y))return error(form.elements.years,t('أدخل العمر بالسنوات أو الشهور بأرقام صحيحة.','Enter whole years or months.'))
+   if(!/^\d*$/.test(m)||+m>11)return error(form.elements.months,t('اكتب الشهور من ٠ إلى ١١.','Enter months from 0 to 11.'))
+   years=y;months=m
+   const value=Number(y)*12+Number(m)
+   if(item.max!==''&&(value<+item.min||value>+item.max)){
     screen(`<h2>${t('هذا الاستبيان لعمر مختلف','This guide is for a different age group')}</h2><p>${t('الفئة العمرية','Age range')} <bdi dir="ltr">${e(item.min)}–${e(item.max)}</bdi> ${t('شهرًا','months')}. ${nextStep}</p><div class="assessActions"><button class="btn outline" data-back>${t('تعديل العمر','Edit age')}</button>${consult()}</div>`)
     root.querySelector('[data-back]').onclick=age
     return
@@ -131,6 +142,7 @@ function startAssessment(n,origin){
   }).join('')
   const counts=labels.map((_,k)=>answers.filter(a=>a===k).length)
   screen(`<h2>${copyText('assessments_summary')}</h2>
+  <div class="assessMeta"><span>${t('السنوات','Years')} · ${+years}</span><span>${t('الشهور','Months')} · ${+months}</span></div>
   ${item.frequency?`<p>${t("عدد الإجابات حسب التكرار، من إجمالي","Answers by frequency, out of")} ${questions.length}. ${t("كل سلوك يُقرأ على حدة.","Consider each behavior separately.")}</p>`:""}<div class="assessTotals ${item.frequency?'frequencyAnswers':''}">${labels.map((l,k)=>`<span><b>${counts[k]}</b>${l}</span>`).join('')}</div>
   <p>${notice}</p><p class="assessAdvice">${item.frequency||counts[0]||counts[2]?v(item.guidance):t('لم تحدد نقاطًا للمناقشة. استمر في متابعة نمو طفلك.','You did not flag any topics. Continue following your child’s development.')} ${nextStep}</p>
   ${loss&&loss!=='no'?`<p class="assessAdvice">${t('أشرت إلى فقدان مهارة أو عدم التأكد من ذلك. تواصل مع طبيب الأطفال الآن ولا تنتظر فحصًا آخر.','You reported possible loss of a skill. Speak to your child’s doctor promptly rather than waiting for another screening.')}</p>`:''}
@@ -142,62 +154,4 @@ function startAssessment(n,origin){
  }
  age()
  animateDetails(origin)
-}
-
-function scoreGuideCard(){
- if(d.options.scoreGuide===false)return ''
- return `<article class="assessmentCard scoreCard"><div class="assessMark">${i('clipboard-list')}</div>
- <div><div class="assessMeta"><span dir="ltr">M-CHAT-R/F</span><span>${t('من ١٦ إلى ٣٠ شهرًا','16–30 months')}</span></div>
- <h3>${copyText('assessments_score_title')}</h3><p>${copyText('assessments_score_intro')}</p>
- <div class="assessActions"><button class="btn" onclick="scoreGuide(this)">${copyText('assessments_score_start')} ${arr()}</button>${officialForm()}</div></div></article>`
-}
-function officialForm(){
- const form=t('2015/05/M-CHAT-R_F_Arabic.pdf','2025/06/M-CHAT-R_F_March_2025.v2.pdf')
- return `<a class="assessmentLink" target="_blank" rel="noopener noreferrer" href="https://www.mchatscreen.com/wp-content/uploads/${form}">${t('فتح النموذج الرسمي (PDF)','Open official form (PDF)')} ↗</a>`
-}
-function scoreGuide(origin){
- show('<article class="assessmentFlow scoreGuide"></article>')
- const root=modal.querySelector('.scoreGuide')
- const clearGuide=()=>{if(root.isConnected&&modal.open)modal.close();root.remove()}
- window.addEventListener('pagehide',clearGuide,{once:true})
- modal.addEventListener('close',()=>{window.removeEventListener('pagehide',clearGuide);root.remove()},{once:true})
- const ageAlert=t('هذا الدليل مخصص لعمر ١٦ إلى ٣٠ شهرًا. اسأل طبيب الأطفال عن الفحص المناسب لهذا العمر.','This guide covers 16–30 months. Ask your pediatrician about screening appropriate for your child’s age.')
- const warning=t('الفحص لا يؤكد التوحد ولا يستبعده. إذا فقد الطفل مهارة أو استمر قلقك بشأن نموه، تحدث مع طبيب الأطفال دون تأخير.','Screening cannot confirm or rule out autism. If a skill was lost or concerns persist, contact your child’s doctor promptly.')
- const severity=t('درجة الفحص لا تقيس الشدة. يقيّم المختص مقدار الدعم الذي يحتاجه الطفل في التواصل الاجتماعي وفي التعامل مع السلوكيات المتكررة أو المقيدة، كل مجال على حدة.','The score does not measure severity. A clinician evaluates support needs separately for social communication and restricted or repetitive behavior.')
- const num=el=>{const s=el.value.trim().replace(/[٠-٩۰-۹]/g,c=>c.charCodeAt(0)%16);return /^\d{1,3}$/.test(s)?Number(s):NaN}
- function form(){
- root.innerHTML=`<strong class="assessName" dir="ltr">M-CHAT-R/F</strong><h2>${copyText('assessments_score_title')}</h2>
- <p>${t('استخدم الدرجة الأولية المحسوبة وفق دليل النموذج الرسمي المكوّن من ٢٠ سؤالًا. لا تدخل عدد إجابات «نعم» أو نتيجة استبيان الملاحظة.','Use the initial total from the official 20-item form and its scoring guide. Do not enter the number of yes answers or the observation summary.')}</p>
- <div class="assessActions">${officialForm()}</div>
- <form autocomplete="off" class="assessAge">
- <label>${t('عمر الطفل بالشهور','Age in months')}<input name="months" inputmode="numeric"></label>
- <label>${t('الدرجة الأولية من ٢٠','Initial score out of 20')}<input name="score" inputmode="numeric"></label>
- <div class="error" role="alert"></div><small>${t('لن نرسل العمر أو الدرجة إلى الخادم.','Age and score stay on your device.')}</small>
- <button class="btn">${t('عرض التفسير','Interpret score')}</button></form>`
- modal.scrollTop=0
- const f=root.querySelector('form')
- f.onsubmit=event=>{
- event.preventDefault()
- const age=num(f.elements.months),score=num(f.elements.score)
- function error(msg,el){root.querySelector('.error').textContent=msg;el.focus()}
- if(!(age>=16&&age<=30))return error(ageAlert,f.elements.months)
- if(!(score>=0&&score<=20))return error(t('أدخل عددًا صحيحًا بين ٠ و٢٠.','Enter a whole number from 0 to 20.'),f.elements.score)
- const band=score<3?0:score<8?1:2
- const level=[t('احتمال منخفض','Low likelihood'),t('احتمال متوسط','Moderate likelihood'),t('احتمال مرتفع','High likelihood')][band]
- const advice=[
- t('تابع نمو الطفل مع طبيبه في الزيارات الدورية.','Keep monitoring development with your child’s doctor.')+(age<24?t(' يُنصح بإعادة الفحص عند عمر ٢٤ شهرًا.',' Repeat screening at 24 months.'):''),
- t('اطلب من مختص إجراء مقابلة المتابعة للبنود التي رفعت الدرجة. إذا بقي بندان أو أكثر بعد المتابعة، تُوصى الإحالة فورًا للتقييم التشخيصي والتدخل المبكر.','Arrange a professional follow-up interview for the flagged items. If at least two remain positive, prompt referral for diagnostic evaluation and early intervention is recommended.'),
- t('اطلب الآن إحالة للتقييم التشخيصي والتدخل المبكر. لا يلزم انتظار مقابلة المتابعة.','Seek a referral now for diagnostic evaluation and early intervention. There is no need to wait for a follow-up interview.')
- ][band]
- root.innerHTML=`<strong class="assessName">${t('تفسير الدرجة الأولية','Initial screening interpretation')} · M-CHAT-R</strong>
- <div class="scoreBand band${band}"><bdi dir="ltr">${score} / 20</bdi><h2 tabindex="-1">${level}</h2></div>
- <h3>${t('الخطوة التالية','Next step')}</h3><p>${advice}</p><p>${warning}</p>
- <h3>${t('ماذا عن الشدة؟','What about severity?')}</h3><p>${severity}</p>
- <div class="assessActions">${bookButton()}<button class="btn outline" data-print>${t('طباعة / حفظ PDF','Print / Save PDF')}</button><button class="btn outline" data-edit>${t('تعديل الدرجة','Edit score')}</button></div>`
- root.querySelector('[data-print]').onclick=()=>window.print()
- root.querySelector('[data-edit]').onclick=()=>{form();root.querySelector('[name=months]').value=age;root.querySelector('[name=score]').value=score}
- root.querySelector('h2').focus({preventScroll:true});modal.scrollTop=0
- }
- }
- form();animateDetails(origin)
 }

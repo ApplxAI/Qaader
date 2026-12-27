@@ -368,20 +368,20 @@ function setupBookingFilters(box,rows,previous){
 
 function assessmentReady(a){
  const complete=pair=>pair.every(s=>s.trim())
- return [a.min,a.max].every(x=>/^\d{1,3}$/.test(x))&&+a.min<=+a.max&&a.questions.length&&
+ return ((a.min===''&&a.max==='')||[a.min,a.max].every(x=>/^\d{1,3}$/.test(x))&&+a.min<=+a.max)&&a.questions.length&&
  [a.title,a.intro,a.guidance,...(a.domains||[]),...a.questions].every(complete)&&
  a.url.every((url,k)=>!url.trim()||(/^https:\/\//i.test(url.trim())&&sectionUrl(url)&&a.resource[k].trim()))
 }
 function assessmentEditor(){
  return `<p>${t('اكتب أسئلة مباشرة عن سلوك الطفل. اختر الإجابة بالتكرار أو بنعم ولا وغير متأكد. لا تُحفظ الإجابات ولا تُحتسب درجة تشخيصية.','Ask about observable behaviors. Use frequency options or Yes, No and Unsure. No answers are stored or diagnostic scores calculated.')}</p>
- <div class="cmsActions">${cmsCheck('options.scoreGuide',t('إظهار دليل نتيجة الفحص الرسمي','Show official score guide'),d.options.scoreGuide)}${cmsCheck('options.assessments',t('إظهار القسم','Show section'),d.options.assessments)}${cmsCheck('menu.assessments',t('في القائمة','In navigation'),d.menu.assessments)}
+ <div class="cmsActions">${cmsCheck('options.assessments',t('إظهار القسم','Show section'),d.options.assessments)}${cmsCheck('menu.assessments',t('في القائمة','In navigation'),d.menu.assessments)}
  <button class="btn" onclick="addAssessment()">${i('plus')}${t('إضافة استبيان','Add questionnaire')}</button></div>
  <details class="cmsCopy"><summary>${t('نصوص القسم والقائمة','Section and menu text')}</summary>${pair('navigation.assessments','اسم الرابط','Navigation label')}${copyFields('assessments')}</details>
  ${d.assessments.map((a,n)=>{
  const p='assessments.'+n
  return `<div class="assessmentEdit"><details id="assessmentEdit${n}"><summary>${v(a.title)||t('استبيان جديد','New questionnaire')} · ${a.questions.length}</summary>
  ${pair(p+'.title','العنوان','Title')}${pair(p+'.intro','الوصف','Description',true)}
- <div class="pair">${field(p+'.min',t('العمر الأدنى بالشهور','Minimum age in months'),false,'number')}${field(p+'.max',t('العمر الأقصى بالشهور','Maximum age in months'),false,'number')}</div>
+ <div class="pair">${field(p+'.min',t('العمر الأدنى بالشهور (اختياري)','Minimum age in months (optional)'),false,'number')}${field(p+'.max',t('العمر الأقصى بالشهور (اختياري)','Maximum age in months (optional)'),false,'number')}</div>
  ${pair(p+'.guidance','توجيه الأسرة في الملخص','Summary guidance',true)}
  ${cmsCheck(p+'.frequency',t('الإجابة بتكرار السلوك بدل نعم أو لا','Use frequency answers instead of yes or no'),a.frequency)}
  ${cmsCheck(p+'.booking',t('إظهار زر حجز الاستشارة','Offer booking'),a.booking)}

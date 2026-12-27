@@ -1358,15 +1358,12 @@ main>header .row{padding-block:6px}
 .assessmentFlow .frequencyAnswers button{line-height:1.5;font-size:15px;overflow-wrap:anywhere}
 .assessmentFlow .frequencyAnswers button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #135d56}
 @media print{.assessmentFlow li{padding:3px 0;font-size:11pt;line-height:1.5}.assessmentFlow .frequencyAnswers{grid-template-columns:repeat(4,minmax(0,1fr))}}
-#assessments .scoreCard{border-inline-start:5px solid var(--teal)}
-.scoreCard .assessMark{background:#173454;color:white}
-.scoreGuide .assessAge,.domainReport{margin-top:20px}
+.assessAge .ageParts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ageParts label,.ageParts input{min-width:0}
+.ageParts input{display:block;margin-top:5px}
+.frequencyAnswers>:last-child:nth-child(odd){grid-column:1/-1}
+.domainReport{margin-top:20px}
 .assessAge select{width:100%;border-radius:10px;background:white;border:1px solid #accac9;min-height:46px;padding:8px;color:#173454;font:inherit}
-.domainReport h3,.scoreGuide h3{color:#166b64;font-size:18px;margin:18px 0 6px}
+.domainReport h3{color:#166b64;font-size:18px;margin:18px 0 6px}
 .domainReport small{color:#475f70}
-.assessmentFlow .scoreBand{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:16px;border-radius:16px;margin:18px 0;background:#e6f5f1;color:#135e51}
-.scoreBand bdi{font-size:26px;font-weight:800}
-.scoreBand h2{margin:0;color:inherit}
-.assessmentFlow .band1{background:#fff3d9;color:#855006}
-.assessmentFlow .band2{background:#ffefeb;color:#913e2a}
 @media print{.domainReport{break-inside:avoid}.assessmentFlow,.assessmentFlow section{overflow:visible!important;display:block!important;content-visibility:visible!important}}
