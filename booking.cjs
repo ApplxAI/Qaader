@@ -37,7 +37,19 @@ function available(){
 async function notify(row){
  const {from,to}=data.config
  if(!token()||!from||!to)return false
- const text=row?['حجز استشارة جديد لدى مؤسسة قادر','رقم الحجز '+row.id,row.slot.replace('T',' ')+' بتوقيت القاهرة',row.duration+' دقيقة','راجع تبويب الحجوزات في لوحة التحكم لبيانات التواصل والتخصص.'].join('\n'):'تم اختبار إعدادات البريد الخاصة بحجوزات مؤسسة قادر.'
+ const ltr=value=>'\u2066'+value+'\u2069'
+ const contact=row?.emailContact===true?[
+  'اسم العميل: '+row.name,
+  'رقم الجوال: '+ltr(normalized(row.phone))
+ ]:[]
+ const text=row?[
+  'حجز استشارة جديد لدى مؤسسة قادر',
+  ...contact,
+  'رقم الحجز: '+ltr(row.id),
+  'الموعد: '+ltr(row.slot.replace('T',' '))+' بتوقيت القاهرة',
+  'المدة: '+row.duration+' دقيقة',
+  'للتفاصيل، راجع تبويب الحجوزات في لوحة التحكم.'
+ ].join('\n'):'تم اختبار إعدادات البريد الخاصة بحجوزات مؤسسة قادر.'
  try{
  const res=await fetch('https://api.resend.com/emails',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+token(),'Content-Type':'application/json',...(row?{'Idempotency-Key':'qader-'+row.id+'-'+crypto.createHash('sha256').update(from+to).digest('hex').slice(0,16)}:{})},body:JSON.stringify({from,to:[to],subject:row?'حجز استشارة جديد • '+row.id:'اختبار بريد الحجوزات',text}),signal:AbortSignal.timeout(12000)})
  return res.ok&&!!(await res.json()).id
@@ -57,7 +69,7 @@ function book(b,send){
  if(!available().includes(b.slot))return send(409,{})
  recent=recent.filter(x=>x>Date.now()-60000)
  if(recent.length>=10||data.rows.filter(r=>!r.cancelled&&normalized(r.phone)===normalized(b.phone)&&r.slot>stamp(new Date())).length>=3)return send(429,{})
- const row={id:crypto.randomBytes(6).toString('hex').toUpperCase(),name:b.name.trim(),phone:normalized(b.phone),slot:b.slot,duration:data.config.duration,service:service.title,mode:b.mode,sent:false,cancelled:false}
+ const row={id:crypto.randomBytes(6).toString('hex').toUpperCase(),name:b.name.trim(),phone:normalized(b.phone),emailContact:b.emailContact===true,slot:b.slot,duration:data.config.duration,service:service.title,mode:b.mode,sent:false,cancelled:false}
  save({...data,rows:[row,...data.rows]});recent.push(Date.now())
  send(201,{id:row.id,duration:row.duration})
  void deliver(row)

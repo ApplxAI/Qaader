@@ -395,6 +395,7 @@ const defaultCopy={
   "تغيّرت طرق تقديم الخدمة. حدّث الصفحة.",
   "Delivery options changed. Refresh the page."
  ],
+ "booking_email_notice": ["أوافق على إرسال اسمي ورقم جوالي مع تفاصيل الموعد إلى بريد المؤسسة عبر Resend.","I agree to have my name, mobile number and appointment details emailed to Qader via Resend."],
  "booking_required_service": ["اختر التخصص المطلوب.","Choose a specialty."],
  "booking_required_mode": ["اختر طريقة الاستشارة.","Choose how to attend your consultation."],
  "booking_required_slot": ["اختر وقتًا متاحًا للاستشارة.","Choose an available time."],
