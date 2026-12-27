@@ -32,7 +32,7 @@ modal.onpointercancel=modal.onclose=()=>{backdropPress=null}
 modal.onclick=ev=>{
  const start=backdropPress
  backdropPress=null
- if(!onBackdrop(ev))return
+ if(modal.querySelector('.assessmentFlow')||!onBackdrop(ev))return
  if(modal.querySelector('.serviceDetail, #consult')&&(!start||Math.hypot(ev.clientX-start.clientX,ev.clientY-start.clientY)>10))return
  dismissDetails()
 }

@@ -29,7 +29,7 @@ function dismissDetails(){
  modal.close();animation.cancel();modal.classList.remove('closingDetail');closingDetails=false
  })
 }
-modal.addEventListener('cancel',ev=>{if(modal.querySelector('article, #consult')&&detailOrigin){ev.preventDefault();dismissDetails()}})
+modal.addEventListener('cancel',ev=>{if(modal.querySelector('.assessmentFlow')){ev.preventDefault();return}if(modal.querySelector('article, #consult')&&detailOrigin){ev.preventDefault();dismissDetails()}})
 modal.addEventListener('close',()=>{detailOrigin=null})
 ;(()=>{
  const root=document.querySelector('main')
