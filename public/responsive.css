@@ -1254,3 +1254,13 @@ main>header .row{padding-block:6px}
 .bookingGrid .actions{display:grid;gap:6px}
 .desk .bookingGrid .actions button{font-size:13px;white-space:nowrap;padding:6px 10px;min-height:44px}
 .desk .bookingGrid .actions .danger{border-color:#e7b8be;color:#a23136}
+
+#calendar .bookingFilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:12px;align-items:end;padding:14px;margin-block:12px 18px;border-radius:12px;background:#f4f9fa;border:1px solid var(--line)}
+#calendar .bookingFilters label{display:grid;gap:6px;min-width:0;margin:0;font-size:14px}
+#calendar .bookingFilters :is(input,select,button){box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0;height:46px;padding:6px 10px;background:white;font-size:16px}
+#calendar .bookingFilters select{text-overflow:ellipsis}
+#calendar .bookingFilters button{justify-content:center;color:#116d66;font-size:14px}
+#calendar .bookingFilters button:hover{background:#e0f4ef}
+#calendar .bookingEmpty{padding:20px;text-align:center;color:#435d70}
+#calendar .bookingScroll[hidden],#calendar .bookingEmpty[hidden]{display:none}
+@media(min-width:540px){#calendar .bookingQuery{grid-column:span 2}}

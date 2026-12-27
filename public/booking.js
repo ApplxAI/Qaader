@@ -128,6 +128,7 @@ async function loadCalendar(action='reservations',body={}){
 }
 function renderCalendar(box,action){
  const {config:c,rows,configured,environment}=calendarState
+ const previous=Object.fromEntries([...box.querySelectorAll('.bookingFilters [name]')].map(el=>[el.name,el.value]))
  box.innerHTML=`<div class="scheduleHead"><b>${c.enabled?t('الحجز مفعّل','Bookings enabled'):t('الحجز متوقف','Bookings off')}</b><button onclick="loadCalendar()">${t('تحديث القائمة','Refresh list')}</button></div>
  <details ${!c.enabled||action==='configure'?'open':''}><summary>${t('مواعيد العمل وإشعارات البريد','Schedule and email notifications')}</summary>
  <form id="schedule"><h3>${t('أيام العمل · توقيت القاهرة','Working days · Cairo time')}</h3>
@@ -143,11 +144,14 @@ function renderCalendar(box,action){
  <label class="check"><input name="enabled" type="checkbox" ${c.enabled?'checked':''}>${t('تفعيل الحجز على الموقع','Enable public bookings')}</label>
  <div class="actions"><button class="btn">${t('حفظ إعدادات الحجز','Save booking settings')}</button><button type="button" onclick="confirmAction('testmail',()=>loadCalendar('testmail'))">${i('mail')} ${t('اختبار البريد','Test email')}</button></div></form></details>
  <div role="status" class="notice">${action==='configure'?t('تم حفظ إعدادات الحجز','Booking settings saved'):''}</div>
- <h3 id="bookingLogTitle">${t('سجل الحجوزات','Appointments')} · ${rows.length}</h3>
- ${rows.length?`<div class="bookingScroll" tabindex="0" role="region" aria-labelledby="bookingLogTitle">
+ <h3 id="bookingLogTitle">${t('سجل الحجوزات','Appointments')} · <span id="bookingCount" aria-live="polite">${rows.length}</span></h3>
+ ${rows.length?`<div class="bookingFilters" role="search" aria-labelledby="bookingLogTitle"></div>
+ <p class="bookingEmpty" hidden>${t('لا توجد حجوزات مطابقة. جرّب تغيير البحث أو مسح الفلاتر.','No matching bookings. Try another search or clear the filters.')}</p>
+ <div class="bookingScroll" tabindex="0" role="region" aria-labelledby="bookingLogTitle">
  <table class="bookingGrid" aria-labelledby="bookingLogTitle">
  <thead><tr>${[['العميل والجوال','Client & mobile'],['التخصص والنوع','Specialty & type'],['الموعد والمدة','Date & duration'],['رقم الحجز والحالة','Reference & status'],['الإجراءات','Actions']].map(pair=>`<th scope="col">${t(...pair)}</th>`).join('')}</tr></thead>
- <tbody>${rows.map(bookingRow).join('')}</tbody></table></div>`:t('لا توجد حجوزات حتى الآن.','No bookings yet.')}`
+ <tbody></tbody></table></div>`:t('لا توجد حجوزات حتى الآن.','No bookings yet.')}`
+ if(rows.length)setupBookingFilters(box,rows,previous)
  box.querySelector('form').onsubmit=ev=>{
  ev.preventDefault()
  const f=new FormData(ev.target)
@@ -169,18 +173,22 @@ function modeChoices(service,type){
  const options=type==='checkbox'?['online','onsite']:deliveryModes(service)
  return '<div class="deliveryPick">'+options.map(mode=>`<label><input type="${type}" name="mode" value="${mode}" ${type==='checkbox'?(deliveryModes(service).includes(mode)?'checked':''):(options.length===1?'checked required':'required')}><span>${modeContent(mode)}</span></label>`).join('')+'</div>'
 }
-function bookingRow(r){
+function bookingDetails(r){
  const legacy=r.name.match(/ \[(أونلاين|حضوري)\]$/)
  const mode=r.mode||(legacy?(legacy[1]==='أونلاين'?'online':'onsite'):'')
+ return {name:legacy?r.name.slice(0,-legacy[0].length):r.name,mode}
+}
+function bookingRow(r){
+ const {name,mode}=bookingDetails(r)
  const phone=e(internationalMobile(r.phone))
  const [date,time]=r.slot.split('T')
  const status=r.cancelled?t('ملغي','Cancelled'):r.pending?t('جارٍ الإرسال','Sending'):r.sent?t('قَبِل مزوّد البريد الإشعار','Email accepted'):t('لم يُرسل','Not sent')
  return `<tr>
- <th scope="row"><bdi>${e(legacy?r.name.slice(0,-legacy[0].length):r.name)}</bdi>
+ <th scope="row"><bdi>${e(name)}</bdi>
  <a href="tel:${phone}">${i('smartphone')}<bdi dir="ltr">${phone}</bdi></a></th>
  <td>${v(r.service)}${mode?modeBadges({modes:[mode]}):''}</td>
  <td><bdi dir="ltr">${e(date)} · ${e(time)}</bdi><small>${r.duration} ${t('دقيقة','min')}</small></td>
- <td><bdi dir="ltr">${e(r.id)}</bdi><small class="${r.cancelled?'voided':r.pending?'pending':r.sent?'accepted':'unsent'}">${status}</small></td>
+ <td><bdi dir="ltr">${e(r.id)}</bdi>${r.cancelled?'':`<small class="accepted">${t('مؤكد','Confirmed')}</small>`}<small class="${r.cancelled?'voided':r.pending?'pending':r.sent?'accepted':'unsent'}">${status}</small></td>
  <td>${r.cancelled?'—':`<div class="actions">
  ${!r.pending&&!r.sent?`<button type="button" onclick="loadCalendar('retry',{id:'${r.id}'})">${t('إعادة الإرسال','Retry email')}</button>`:''}
  <button type="button" class="danger" onclick="confirmAction('cancel',()=>loadCalendar('cancel',{id:'${r.id}'}))">${t('إلغاء الحجز','Cancel appointment')}</button></div>`}</td>

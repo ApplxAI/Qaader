@@ -309,3 +309,50 @@ function confirmAction(kind,apply){
  }
  dlg.showModal()
 }
+
+function setupBookingFilters(box,rows,previous){
+ const bar=box.querySelector('.bookingFilters'),table=box.querySelector('.bookingScroll')
+ const list=table.querySelector('tbody'),empty=box.querySelector('.bookingEmpty'),count=box.querySelector('#bookingCount')
+ const specialties=new Map(rows.map(r=>[r.service[0],v(r.service)]))
+ const all='<option value="">'+t('الكل','All')+'</option>'
+ bar.innerHTML=`
+ <label class="bookingQuery">${t('بحث بالاسم أو رقم الجوال','Search by name or mobile')}
+ <input type="search" name="query" autocomplete="off" dir="auto" placeholder="${t('اكتب اسمًا أو رقمًا','Enter a name or number')}"></label>
+ <label>${t('تاريخ الموعد','Appointment date')}<input type="date" name="date"></label>
+ <label>${t('التخصص','Specialty')}<select name="specialty">${all}${[...specialties].map(([id,title])=>`<option value="${e(id)}">${title}</option>`).join('')}</select></label>
+ <label>${t('نوع الاستشارة','Consultation type')}<select name="mode">${all}<option value="online">${modeLabel('online')}</option><option value="onsite">${modeLabel('onsite')}</option></select></label>
+ <label>${t('حالة الحجز','Booking status')}<select name="status">${all}<option value="confirmed">${t('مؤكد','Confirmed')}</option><option value="cancelled">${t('ملغي','Cancelled')}</option></select></label>
+ <button type="button">${t('مسح الفلاتر','Clear filters')}</button>`
+ const fields=Object.fromEntries([...bar.querySelectorAll('[name]')].map(el=>[el.name,el]))
+ for(const el of Object.values(fields)){
+  el.value=previous[el.name]||''
+  if(el.selectedIndex===-1)el.selectedIndex=0
+ }
+ const normalize=s=>s.toLowerCase().replace(/[\u064b-\u065f\u0670ـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()
+ const digits=s=>internationalMobile(s.replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776)).replace(/^\+|^00(?=20)/,'')
+ const entries=rows.map(row=>{
+  const {name,mode}=bookingDetails(row)
+  return {row,name:normalize(name),phone:digits(row.phone),mode,status:row.cancelled?'cancelled':'confirmed'}
+ })
+ function apply(){
+  const {query,date,specialty,mode,status}=fields
+  const term=normalize(query.value),number=/^[+\d٠-٩۰-۹()\s-]+$/.test(term)?digits(term):''
+  const matches=entries.filter(item=>
+   (!term||(number?item.phone.includes(number):item.name.includes(term)))&&
+   (!date.value||item.row.slot.slice(0,10)===date.value)&&
+   (!specialty.value||item.row.service[0]===specialty.value)&&
+   (!mode.value||item.mode===mode.value)&&
+   (!status.value||item.status===status.value))
+  count.textContent=matches.length===rows.length?String(rows.length):matches.length+t(' من ',' of ')+rows.length
+  list.innerHTML=matches.map(item=>bookingRow(item.row)).join('')
+  empty.hidden=matches.length!==0
+  table.hidden=matches.length===0
+ }
+ bar.oninput=apply
+ bar.querySelector('button').onclick=()=>{
+  for(const el of Object.values(fields))el.value=''
+  apply()
+  fields.query.focus()
+ }
+ apply()
+}
