@@ -314,15 +314,21 @@ function setupBookingFilters(box,rows,previous){
  const bar=box.querySelector('.bookingFilters'),table=box.querySelector('.bookingScroll')
  const list=table.querySelector('tbody'),empty=box.querySelector('.bookingEmpty'),count=box.querySelector('#bookingCount')
  const specialties=new Map(rows.map(r=>[r.service[0],v(r.service)]))
- const all='<option value="">'+t('الكل','All')+'</option>'
+
+ const searchIcon='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>'
+ const resetIcon='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>'
+ function dropdown(name,label,all,options){
+  return `<label>${label}<span class="filterControl"><select name="${name}"><option value="">${all}</option>${options}</select>${i('chevron-down')}</span></label>`
+ }
  bar.innerHTML=`
+ <div class="filterHead"><button type="button">${resetIcon}${t('مسح الفلاتر','Clear filters')}</button></div>
  <label class="bookingQuery">${t('بحث بالاسم أو رقم الجوال','Search by name or mobile')}
- <input type="search" name="query" autocomplete="off" dir="auto" placeholder="${t('اكتب اسمًا أو رقمًا','Enter a name or number')}"></label>
- <label>${t('تاريخ الموعد','Appointment date')}<input type="date" name="date"></label>
- <label>${t('التخصص','Specialty')}<select name="specialty">${all}${[...specialties].map(([id,title])=>`<option value="${e(id)}">${title}</option>`).join('')}</select></label>
- <label>${t('نوع الاستشارة','Consultation type')}<select name="mode">${all}<option value="online">${modeLabel('online')}</option><option value="onsite">${modeLabel('onsite')}</option></select></label>
- <label>${t('حالة الحجز','Booking status')}<select name="status">${all}<option value="confirmed">${t('مؤكد','Confirmed')}</option><option value="cancelled">${t('ملغي','Cancelled')}</option></select></label>
- <button type="button">${t('مسح الفلاتر','Clear filters')}</button>`
+ <span class="filterControl">${searchIcon}<input type="search" name="query" autocomplete="off" placeholder="${t('اكتب اسمًا أو رقمًا','Enter a name or number')}"></span></label>
+ <label>${t('تاريخ الموعد','Appointment date')}<span class="filterControl filterDate"><input type="date" name="date" dir="ltr"><span aria-hidden="true">${t('كل التواريخ','All dates')}</span>${i('calendar-days')}</span></label>
+ ${dropdown('specialty',t('التخصص','Specialty'),t('كل التخصصات','All specialties'),[...specialties].map(([id,title])=>`<option value="${e(id)}">${title}</option>`).join(''))}
+ ${dropdown('mode',t('نوع الاستشارة','Consultation type'),t('كل الأنواع','All types'),`<option value="online">${modeLabel('online')}</option><option value="onsite">${modeLabel('onsite')}</option>`)}
+ ${dropdown('status',t('حالة الحجز','Booking status'),t('كل الحالات','All statuses'),`<option value="confirmed">${t('مؤكد','Confirmed')}</option><option value="cancelled">${t('ملغي','Cancelled')}</option>`)}`
+ bar.querySelector('.filterHead').prepend(box.querySelector('#bookingLogTitle'))
  const fields=Object.fromEntries([...bar.querySelectorAll('[name]')].map(el=>[el.name,el]))
  for(const el of Object.values(fields)){
   el.value=previous[el.name]||''
@@ -336,6 +342,7 @@ function setupBookingFilters(box,rows,previous){
  })
  function apply(){
   const {query,date,specialty,mode,status}=fields
+  for(const field of Object.values(fields))field.parentElement.classList.toggle('hasFilter',!!field.value)
   const term=normalize(query.value),number=/^[+\d٠-٩۰-۹()\s-]+$/.test(term)?digits(term):''
   const matches=entries.filter(item=>
    (!term||(number?item.phone.includes(number):item.name.includes(term)))&&

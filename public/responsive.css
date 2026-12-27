@@ -1255,12 +1255,49 @@ main>header .row{padding-block:6px}
 .desk .bookingGrid .actions button{font-size:13px;white-space:nowrap;padding:6px 10px;min-height:44px}
 .desk .bookingGrid .actions .danger{border-color:#e7b8be;color:#a23136}
 
-#calendar .bookingFilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:12px;align-items:end;padding:14px;margin-block:12px 18px;border-radius:12px;background:#f4f9fa;border:1px solid var(--line)}
-#calendar .bookingFilters label{display:grid;gap:6px;min-width:0;margin:0;font-size:14px}
-#calendar .bookingFilters :is(input,select,button){box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0;height:46px;padding:6px 10px;background:white;font-size:16px}
-#calendar .bookingFilters select{text-overflow:ellipsis}
-#calendar .bookingFilters button{justify-content:center;color:#116d66;font-size:14px}
-#calendar .bookingFilters button:hover{background:#e0f4ef}
+
+#calendar{container-type:inline-size}
+#calendar .bookingFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px;align-items:end;padding:clamp(12px,2vw,20px);margin-block:14px 18px;border-radius:16px;background:#f4f9fa;border:1px solid #d6e5e9}
+#calendar .filterHead{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #d6e5e9;padding-bottom:12px}
+#calendar #bookingLogTitle{font-size:18px;margin:0;color:#173454}
+#calendar #bookingCount{font-size:14px;color:#126c64}
+#calendar .filterHead button{display:inline-flex;align-items:center;gap:7px;min-height:42px;font-size:14px;color:#146c65;background:white;border:1px solid #9ecac5;border-radius:11px;padding:6px 14px;font-weight:700}
+#calendar .filterHead button:hover{background:#e3f4f1;border-color:#23867b}
+#calendar .bookingFilters label{display:grid;gap:6px;min-width:0;margin:0;font-size:14px;font-weight:700;color:#173454}
+.bookingQuery{grid-column:span 2}
+.bookingFilters .filterControl{display:flex;align-items:center;min-width:0;position:relative}
+#calendar .bookingFilters svg{color:#227d74;width:18px;height:18px;flex:none;pointer-events:none}
+.bookingFilters .filterControl>svg{position:absolute;inset-inline-end:13px}
+.bookingFilters .bookingQuery svg{inset-inline-start:14px;inset-inline-end:auto}
+#calendar .bookingFilters :is(input,select){appearance:none;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0;height:48px;padding:6px 13px;background:white;border:1px solid #c2d6df;border-radius:11px;box-shadow:0 2px 3px #17345406;font:inherit;font-size:16px;font-weight:500;color:#1d3853;line-height:1.5;transition:border-color .16s,box-shadow .16s}
+#calendar .bookingFilters select{text-overflow:ellipsis;white-space:nowrap;overflow:hidden;padding-inline-end:38px;cursor:pointer}
+#calendar .bookingQuery input{padding-inline-start:42px}
+#calendar .bookingFilters :is(input,select):hover{border-color:#79b7b1}
+#calendar .bookingFilters .hasFilter :is(input,select){border-color:#439b91;background:#f5fffc;color:#095f56}
+#calendar .bookingFilters :is(input,select):focus{outline:none;border-color:#18887b;box-shadow:0 0 0 3px #18887b24}
+#calendar .filterDate input{cursor:pointer;padding-right:38px;text-align:center}
+[dir=rtl] #calendar .filterDate input{padding-left:38px;padding-right:10px}
+.filterDate input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;margin:0}
+.filterDate>span{display:none;pointer-events:none;font-size:16px;font-weight:500}
+.filterDate:not(.hasFilter):not(:focus-within)>span{display:block;position:absolute;inset-inline-start:14px}
+#calendar .filterDate:not(.hasFilter) input:not(:focus){color:transparent}
+@supports (appearance:base-select){
+ #calendar .bookingFilters select,#calendar .bookingFilters select::picker(select){appearance:base-select}
+ #calendar .bookingFilters select{align-items:center}
+ .bookingFilters select::picker-icon{display:none}
+ .bookingFilters select::picker(select){border:1px solid #ccdfdf;background:white;border-radius:13px;padding:6px;box-shadow:0 12px 32px #17345421;margin-block:5px;max-height:min(320px,48vh);color:#173454;font:inherit}
+ .bookingFilters option{border-radius:8px;padding:9px 12px;min-height:42px;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+ .bookingFilters option:is(:hover,:focus-visible){background:#f0f6f8}
+ .bookingFilters option:checked{background:#def3ef;color:#08645b;font-weight:700}
+ .bookingFilters option::checkmark{order:1;margin-inline-start:auto}
+ .bookingFilters select:open+svg{transform:rotate(180deg)}
+}
 #calendar .bookingEmpty{padding:20px;text-align:center;color:#435d70}
 #calendar .bookingScroll[hidden],#calendar .bookingEmpty[hidden]{display:none}
-@media(min-width:540px){#calendar .bookingQuery{grid-column:span 2}}
+@container (max-width:610px){
+ #calendar .bookingFilters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:425px){
+ #calendar .bookingFilters{grid-template-columns:minmax(0,1fr)}
+ #calendar .bookingQuery{grid-column:auto}
+}
