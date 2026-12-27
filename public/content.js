@@ -395,6 +395,14 @@ const defaultCopy={
   "تغيّرت طرق تقديم الخدمة. حدّث الصفحة.",
   "Delivery options changed. Refresh the page."
  ],
+ "booking_required_service": ["اختر التخصص المطلوب.","Choose a specialty."],
+ "booking_required_mode": ["اختر طريقة الاستشارة.","Choose how to attend your consultation."],
+ "booking_required_slot": ["اختر وقتًا متاحًا للاستشارة.","Choose an available time."],
+ "booking_required_name": ["أدخل اسم المتصل.","Enter the contact name."],
+ "booking_invalid_name": ["أدخل اسمًا من حرفين على الأقل.","Enter a name with at least two characters."],
+ "booking_required_phone": ["أدخل رقم الجوال.","Enter your mobile number."],
+ "booking_invalid_phone": ["أدخل رقم جوال مكوّنًا من ٨ إلى ١٥ رقمًا.","Enter a mobile number with 8 to 15 digits."],
+ "booking_required_consent": ["لإتمام الحجز، وافق على حفظ بياناتك.","To complete your booking, agree to the storage of your details."],
  "booking_check_name_and_phone_8_15_digits_": [
   "راجع الاسم والرقم المكوّن من ٨ إلى ١٥ رقمًا.",
   "Check name and phone (8–15 digits)."

@@ -36,12 +36,53 @@ function openBooking(n=-1,origin){
  }
  specialty.onchange=refreshModes;refreshModes()
  if(!structured)form.elements.person.maxLength=68
+
+ form.noValidate=true
+ function clearIssue(){
+  form.querySelector('#bookingIssue')?.remove()
+  for(const field of form.querySelectorAll('[aria-describedby="bookingIssue"]')){
+   field.removeAttribute('aria-invalid')
+   field.removeAttribute('aria-describedby')
+  }
+ }
+ function issue(name,key){
+  const fields=form.querySelectorAll('[name="'+name+'"]')
+  const field=fields[0],anchor=field.closest('fieldset')||field.closest('label')
+  const message=document.createElement('small')
+  message.id='bookingIssue'
+  message.className='error'
+  message.setAttribute('role','alert')
+  message.textContent=rawCopy('booking_'+key)
+  if(anchor.matches('fieldset,.check'))anchor.after(message)
+  else anchor.append(message)
+  for(const input of fields){
+   input.setAttribute('aria-invalid','true')
+   input.setAttribute('aria-describedby',message.id)
+  }
+  field.focus({preventScroll:true})
+  anchor.scrollIntoView({block:'center',behavior:'instant'})
+ }
+ form.addEventListener('input',ev=>{
+  if(ev.target.hasAttribute('aria-invalid')||['service','day'].includes(ev.target.name))clearIssue()
+ })
  form.onsubmit=async ev=>{
  ev.preventDefault()
- const b=Object.fromEntries(new FormData(form)),btn=form.querySelector('button'),err=form.querySelector('.error')
+ const b=Object.fromEntries(new FormData(form)),btn=form.querySelector('button'),err=form.querySelector('div.error')
+ if(btn.disabled)return
+ clearIssue()
+ err.textContent=''
+ if(!b.service)return issue('service','required_service')
+ if(!b.mode)return issue('mode','required_mode')
+ if(!b.slot)return issue('slot','required_slot')
+ if(!b.person.trim())return issue('person','required_name')
+ if(b.person.trim().length<2)return issue('person','invalid_name')
+ if(!b.phone.trim())return issue('phone','required_phone')
+ const phone=b.phone.replace(/[٠-٩]/g,x=>x.charCodeAt(0)-1632).replace(/[\s()-]/g,'')
+ if(!/^\+?\d{8,15}$/.test(phone))return issue('phone','invalid_phone')
+ if(!b.consent)return issue('consent','required_consent')
  btn.disabled=true;err.textContent=rawCopy('booking_booking_')
  try{
- const result=await bookingApi('book',{mode:b.mode,name:structured?b.person:b.person.trim()+(b.mode==='online'?' [أونلاين]':' [حضوري]'),phone:b.phone.replace(/[٠-٩]/g,x=>x.charCodeAt(0)-1632).replace(/[\s()-]/g,''),consent:!!b.consent,slot:b.slot,service:b.service})
+ const result=await bookingApi('book',{mode:b.mode,name:structured?b.person:b.person.trim()+(b.mode==='online'?' [أونلاين]':' [حضوري]'),phone,consent:!!b.consent,slot:b.slot,service:b.service})
  root.innerHTML=`<article class="receipt"><b>${copyText('booking_booking_confirmed')}</b><h3>${e(form.elements.service.selectedOptions[0].textContent)}</h3>${modeBadges({modes:[b.mode]})}<p>${dateLabel(b.day)} · ${timeLabel(b.slot)}<br>${result.duration} ${copyText('booking_minutes_cairo_time_heading')}</p><p>${copyText('booking_reference')} <bdi>${e(result.id)}</bdi></p><small>${copyText('booking_keep_this_reference_and_contact_us_for_cha')}</small></article>`
  }catch(x){
  btn.disabled=false
