@@ -45,6 +45,10 @@ async function notify(row){
  const text=row?[
   'حجز استشارة جديد لدى مؤسسة قادر',
   ...contact,
+  ...(row.emailConsultation===true?[
+   'التخصص المطلوب: '+row.service[0],
+   'نوع الاستشارة: '+(row.mode==='online'?'أونلاين':'حضوري')
+  ]:[]),
   'رقم الحجز: '+ltr(row.id),
   'الموعد: '+ltr(row.slot.replace('T',' '))+' بتوقيت القاهرة',
   'المدة: '+row.duration+' دقيقة',
@@ -69,7 +73,7 @@ function book(b,send){
  if(!available().includes(b.slot))return send(409,{})
  recent=recent.filter(x=>x>Date.now()-60000)
  if(recent.length>=10||data.rows.filter(r=>!r.cancelled&&normalized(r.phone)===normalized(b.phone)&&r.slot>stamp(new Date())).length>=3)return send(429,{})
- const row={id:crypto.randomBytes(6).toString('hex').toUpperCase(),name:b.name.trim(),phone:normalized(b.phone),emailContact:b.emailContact===true,slot:b.slot,duration:data.config.duration,service:service.title,mode:b.mode,sent:false,cancelled:false}
+ const row={id:crypto.randomBytes(6).toString('hex').toUpperCase(),name:b.name.trim(),phone:normalized(b.phone),emailContact:b.emailContact===true,emailConsultation:b.emailConsultation===true,slot:b.slot,duration:data.config.duration,service:service.title,mode:b.mode,sent:false,cancelled:false}
  save({...data,rows:[row,...data.rows]});recent.push(Date.now())
  send(201,{id:row.id,duration:row.duration})
  void deliver(row)

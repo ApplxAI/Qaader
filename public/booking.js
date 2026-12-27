@@ -21,7 +21,7 @@ function openBooking(n=-1,origin){
  <fieldset><legend>${copyText('booking_available_times')}</legend><div class="hours"></div></fieldset>
  <div class="pair"><label>${copyText('booking_contact_name')}<input name="person" required minlength="2" maxlength="80" autocomplete="name"></label>
  <label><span class="bookingPhoneLabel">${i('smartphone')}${copyText('booking_phone_number')}</span><input name="phone" dir="ltr" required type="tel" autocomplete="tel" maxlength="22"></label></div>
- <label class="check"><input name="consent" type="checkbox" required>${copyText('booking_i_agree_that_qader_may_store_these_details')} ${copyText('booking_email_notice')}</label>
+ <label class="check"><input name="consent" type="checkbox" required>${copyText('booking_i_agree_that_qader_may_store_these_details')} ${copyText('booking_consultation_email_notice')}</label>
  <div class="error" role="alert"></div><button class="btn">${copyText('booking_confirm_booking')}</button></form>`
  const form=root.querySelector('form'),day=form.elements.day
  function hours(){form.querySelector('.hours').innerHTML=slots.filter(x=>x.startsWith(day.value)).map(x=>`<label><input type="radio" name="slot" value="${x}" required><span>${timeLabel(x)}</span></label>`).join('')}
@@ -82,7 +82,7 @@ function openBooking(n=-1,origin){
  if(!b.consent)return issue('consent','required_consent')
  btn.disabled=true;err.textContent=rawCopy('booking_booking_')
  try{
- const result=await bookingApi('book',{mode:b.mode,name:structured?b.person:b.person.trim()+(b.mode==='online'?' [أونلاين]':' [حضوري]'),phone,consent:!!b.consent,emailContact:!!b.consent,slot:b.slot,service:b.service})
+ const result=await bookingApi('book',{mode:b.mode,name:structured?b.person:b.person.trim()+(b.mode==='online'?' [أونلاين]':' [حضوري]'),phone,consent:!!b.consent,emailContact:!!b.consent,emailConsultation:!!b.consent,slot:b.slot,service:b.service})
  root.innerHTML=`<article class="receipt"><b>${copyText('booking_booking_confirmed')}</b><h3>${e(form.elements.service.selectedOptions[0].textContent)}</h3>${modeBadges({modes:[b.mode]})}<p>${dateLabel(b.day)} · ${timeLabel(b.slot)}<br>${result.duration} ${copyText('booking_minutes_cairo_time_heading')}</p><p>${copyText('booking_reference')} <bdi>${e(result.id)}</bdi></p><small>${copyText('booking_keep_this_reference_and_contact_us_for_cha')}</small></article>`
  }catch(x){
  btn.disabled=false
@@ -139,7 +139,7 @@ function renderCalendar(box,action){
  <label>${t('إيميل استقبال الحجوزات','Recipient email')}<input type="email" name="to" dir="ltr" value="${e(c.to)}"></label>
  <label>${t('بريد الإرسال الموثّق في Resend','Verified Resend sender')}<input type="email" name="from" dir="ltr" value="${e(c.from)}"></label>
  ${environment?'':`<label>${t('مفتاح إرسال Resend','Resend API key')}<input dir="ltr" type="password" autocomplete="new-password" name="key" placeholder="${configured?t('محفوظ · اتركه فارغًا للاحتفاظ به','Saved · leave blank to keep'):'re_…'}"></label>`}
- <small>${t('يتضمن إشعار الحجز الجديد اسم العميل ورقم جواله ورقم الحجز والموعد والمدة. تأكد من عنوان المستلم قبل الحفظ.','New booking emails include the contact name, mobile number, reference, appointment time and duration. Verify the recipient before saving.')}</small>
+ <small>${t('يتضمن إشعار الحجز الجديد اسم العميل ورقم جواله والتخصص المطلوب ونوع الاستشارة ورقم الحجز والموعد والمدة. تأكد من عنوان المستلم قبل الحفظ.','New booking emails include the contact name, mobile number, specialty, consultation type, reference, appointment time and duration. Verify the recipient before saving.')}</small>
  <label class="check"><input name="enabled" type="checkbox" ${c.enabled?'checked':''}>${t('تفعيل الحجز على الموقع','Enable public bookings')}</label>
  <div class="actions"><button class="btn">${t('حفظ إعدادات الحجز','Save booking settings')}</button><button type="button" onclick="confirmAction('testmail',()=>loadCalendar('testmail'))">${i('mail')} ${t('اختبار البريد','Test email')}</button></div></form></details>
  <div role="status" class="notice">${action==='configure'?t('تم حفظ إعدادات الحجز','Booking settings saved'):''}</div>
