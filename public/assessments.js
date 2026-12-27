@@ -161,7 +161,6 @@ function scoreGuide(origin){
  const clearGuide=()=>{if(root.isConnected&&modal.open)modal.close();root.remove()}
  window.addEventListener('pagehide',clearGuide,{once:true})
  modal.addEventListener('close',()=>{window.removeEventListener('pagehide',clearGuide);root.remove()},{once:true})
- const source=`<a class="assessmentLink" href="https://www.mchatscreen.com/mchat-rf/scoring/" target="_blank" rel="noopener noreferrer">${t('دليل التصحيح الرسمي','Official scoring guide')} ↗</a>`
  const ageAlert=t('هذا الدليل مخصص لعمر ١٦ إلى ٣٠ شهرًا. اسأل طبيب الأطفال عن الفحص المناسب لهذا العمر.','This guide covers 16–30 months. Ask your pediatrician about screening appropriate for your child’s age.')
  const warning=t('الفحص لا يؤكد التوحد ولا يستبعده. إذا فقد الطفل مهارة أو استمر قلقك بشأن نموه، تحدث مع طبيب الأطفال دون تأخير.','Screening cannot confirm or rule out autism. If a skill was lost or concerns persist, contact your child’s doctor promptly.')
  const severity=t('درجة الفحص لا تقيس الشدة. يقيّم المختص مقدار الدعم الذي يحتاجه الطفل في التواصل الاجتماعي وفي التعامل مع السلوكيات المتكررة أو المقيدة، كل مجال على حدة.','The score does not measure severity. A clinician evaluates support needs separately for social communication and restricted or repetitive behavior.')
@@ -169,7 +168,7 @@ function scoreGuide(origin){
  function form(){
  root.innerHTML=`<strong class="assessName" dir="ltr">M-CHAT-R/F</strong><h2>${copyText('assessments_score_title')}</h2>
  <p>${t('استخدم الدرجة الأولية المحسوبة وفق دليل النموذج الرسمي المكوّن من ٢٠ سؤالًا. لا تدخل عدد إجابات «نعم» أو نتيجة استبيان الملاحظة.','Use the initial total from the official 20-item form and its scoring guide. Do not enter the number of yes answers or the observation summary.')}</p>
- <div class="assessActions">${officialForm()}${source}</div>
+ <div class="assessActions">${officialForm()}</div>
  <form autocomplete="off" class="assessAge">
  <label>${t('عمر الطفل بالشهور','Age in months')}<input name="months" inputmode="numeric"></label>
  <label>${t('الدرجة الأولية من ٢٠','Initial score out of 20')}<input name="score" inputmode="numeric"></label>
@@ -193,7 +192,7 @@ function scoreGuide(origin){
  root.innerHTML=`<strong class="assessName">${t('تفسير الدرجة الأولية','Initial screening interpretation')} · M-CHAT-R</strong>
  <div class="scoreBand band${band}"><bdi dir="ltr">${score} / 20</bdi><h2 tabindex="-1">${level}</h2></div>
  <h3>${t('الخطوة التالية','Next step')}</h3><p>${advice}</p><p>${warning}</p>
- <h3>${t('ماذا عن الشدة؟','What about severity?')}</h3><p>${severity}</p>${source}
+ <h3>${t('ماذا عن الشدة؟','What about severity?')}</h3><p>${severity}</p>
  <div class="assessActions">${bookButton()}<button class="btn outline" data-print>${t('طباعة / حفظ PDF','Print / Save PDF')}</button><button class="btn outline" data-edit>${t('تعديل الدرجة','Edit score')}</button></div>`
  root.querySelector('[data-print]').onclick=()=>window.print()
  root.querySelector('[data-edit]').onclick=()=>{form();root.querySelector('[name=months]').value=age;root.querySelector('[name=score]').value=score}
