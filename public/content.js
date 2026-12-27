@@ -116,9 +116,12 @@ const defaultEquipment=[
  }
 ]
 const defaultCopy={
+ assessments_score_title:['تفسير نتيجة فحص التوحد','Understand an autism screening result'],
+ assessments_score_intro:['بعد إكمال النموذج الرسمي، أدخل درجته الأولية من ٢٠ لمعرفة مستوى الاحتمال والخطوة التالية.','After completing the official questionnaire, enter its initial score out of 20 to see the likelihood band and recommended next step.'],
+ assessments_score_start:['تفسير الدرجة','Interpret score'],
  assessments_title:['التقييمات الإلكترونية','Online assessments'],
  assessments_label:['دليل الأسرة','Family guide'],
- assessments_intro:['استبيانات إرشادية تساعد الأسرة على وصف ما تلاحظه. لا تغني عن التقييم المتخصص.','Guided questionnaires to organize family observations. They do not replace a professional assessment.'],
+ assessments_intro:['اختر تفسير درجة الفحص الرسمي أو سجّل ملاحظاتك استعدادًا لزيارة المختص.','Interpret an official screening score or record observations ahead of your appointment.'],
  assessments_start:['ابدأ الاستبيان','Start questionnaire'],
  assessments_summary:['ملخص الملاحظات','Observation summary'],
  "common_qader_foundation": [
@@ -523,6 +526,7 @@ function initContent(data){
  data.navigation={...structuredClone(defaultNavigation),...data.navigation}
  data.menu={...Object.fromEntries(Object.keys(defaultNavigation).map(k=>[k,k!=='gallery'])),...data.menu}
  data.options={...Object.fromEntries([...sectionKeys,...Object.keys(optionsList)].map(k=>[k,true])),...data.options}
+ data.options.scoreGuide??=true
  data.assessments??=[familyChecklist()]
  if(data.order&&!data.order.includes('assessments'))data.order.splice(data.order.indexOf('services')+1,0,'assessments')
  data.customSections??=[]

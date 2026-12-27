@@ -369,12 +369,12 @@ function setupBookingFilters(box,rows,previous){
 function assessmentReady(a){
  const complete=pair=>pair.every(s=>s.trim())
  return [a.min,a.max].every(x=>/^\d{1,3}$/.test(x))&&+a.min<=+a.max&&a.questions.length&&
- [a.title,a.intro,a.guidance,...a.questions].every(complete)&&
+ [a.title,a.intro,a.guidance,...(a.domains||[]),...a.questions].every(complete)&&
  a.url.every((url,k)=>!url.trim()||(/^https:\/\//i.test(url.trim())&&sectionUrl(url)&&a.resource[k].trim()))
 }
 function assessmentEditor(){
  return `<p>${t('اكتب أسئلة مباشرة عن سلوك الطفل. اختر الإجابة بالتكرار أو بنعم ولا وغير متأكد. لا تُحفظ الإجابات ولا تُحتسب درجة تشخيصية.','Ask about observable behaviors. Use frequency options or Yes, No and Unsure. No answers are stored or diagnostic scores calculated.')}</p>
- <div class="cmsActions">${cmsCheck('options.assessments',t('إظهار القسم','Show section'),d.options.assessments)}${cmsCheck('menu.assessments',t('في القائمة','In navigation'),d.menu.assessments)}
+ <div class="cmsActions">${cmsCheck('options.scoreGuide',t('إظهار دليل نتيجة الفحص الرسمي','Show official score guide'),d.options.scoreGuide)}${cmsCheck('options.assessments',t('إظهار القسم','Show section'),d.options.assessments)}${cmsCheck('menu.assessments',t('في القائمة','In navigation'),d.menu.assessments)}
  <button class="btn" onclick="addAssessment()">${i('plus')}${t('إضافة استبيان','Add questionnaire')}</button></div>
  <details class="cmsCopy"><summary>${t('نصوص القسم والقائمة','Section and menu text')}</summary>${pair('navigation.assessments','اسم الرابط','Navigation label')}${copyFields('assessments')}</details>
  ${d.assessments.map((a,n)=>{
@@ -387,8 +387,9 @@ function assessmentEditor(){
  ${cmsCheck(p+'.booking',t('إظهار زر حجز الاستشارة','Offer booking'),a.booking)}
  <details><summary>${t('مصدر خارجي اختياري','Optional external resource')}</summary>
  ${pair(p+'.resource','نص الرابط','Link label')}${field(p+'.url.0','رابط النسخة العربية (HTTPS)')}${field(p+'.url.1','English URL (HTTPS)')}</details>
+ ${a.domains?`<details><summary>${t('عناوين المحاور','Area names')}</summary>${a.domains.map((_,j)=>pair(p+'.domains.'+j,'محور '+(j+1),'Area '+(j+1))).join('')}</details>`:''}
  <h3>${t('الأسئلة','Questions')}</h3>
- ${a.questions.map((q,j)=>`<div class="assessmentQuestion">${pair(p+'.questions.'+j,'سؤال '+(j+1),'Question '+(j+1),true)}
+ ${a.questions.map((q,j)=>`<div class="assessmentQuestion">${a.domains?`<label>${t('المحور','Area')}<select onchange="setField('${p}.questions.${j}.2',this.value)">${a.domains.map((title,k)=>`<option value="${k}" ${+q[2]===k?'selected':''}>${v(title)}</option>`).join('')}</select></label>`:''}${pair(p+'.questions.'+j,'سؤال '+(j+1),'Question '+(j+1),true)}
  <div class="cmsActions">${[-1,1].map(step=>`<button type="button" aria-label="${step===1?t('لأسفل','Down'):t('لأعلى','Up')}" ${a.questions[j+step]?'':'disabled'} onclick="editQuestion(${n},${j},${step})">${i(step===1?'chevron-down':'chevron-up')}</button>`).join('')}
  <button class="danger" onclick="editQuestion(${n},${j},0)">${i('trash-2')}${t('حذف السؤال','Remove question')}</button></div></div>`).join('')}
  <button class="btn outline" onclick="editQuestion(${n},-1,0)">${i('plus')}${t('إضافة سؤال','Add question')}</button></details>
@@ -410,7 +411,7 @@ function addAssessment(){
 }
 function editQuestion(n,j,step){
  const questions=d.assessments[n].questions
- if(j===-1){questions.push(['','']);openAssessmentEdit(n,questions.length-1);return}
+ if(j===-1){questions.push(d.assessments[n].domains?['','',questions.at(-1)?.[2]||'0']:['','']);openAssessmentEdit(n,questions.length-1);return}
  if(step){questions.splice(j+step,0,questions.splice(j,1)[0]);openAssessmentEdit(n,j+step);return}
  const dlg=document.createElement('dialog')
  dlg.className='removeDialog'
