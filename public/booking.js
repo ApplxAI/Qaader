@@ -42,7 +42,7 @@ function openBooking(n=-1,origin){
  btn.disabled=true;err.textContent=rawCopy('booking_booking_')
  try{
  const result=await bookingApi('book',{mode:b.mode,name:structured?b.person:b.person.trim()+(b.mode==='online'?' [أونلاين]':' [حضوري]'),phone:b.phone.replace(/[٠-٩]/g,x=>x.charCodeAt(0)-1632).replace(/[\s()-]/g,''),consent:!!b.consent,slot:b.slot,service:b.service})
- root.innerHTML=`<article class="receipt"><b>${copyText('booking_booking_confirmed')}</b><h3>${e(form.elements.service.selectedOptions[0].textContent)}</h3>${modeBadges({modes:[b.mode]})}<p>${dateLabel(b.day)} · ${timeLabel(b.slot)}<br>${result.duration} ${copyText('booking_minutes_cairo_time_heading')}</p><p>${copyText('booking_reference')} <bdi>${e(result.id)}</bdi></p><small>${copyText('booking_keep_this_reference_and_contact_us_for_cha')}</small>${contact()}</article>`
+ root.innerHTML=`<article class="receipt"><b>${copyText('booking_booking_confirmed')}</b><h3>${e(form.elements.service.selectedOptions[0].textContent)}</h3>${modeBadges({modes:[b.mode]})}<p>${dateLabel(b.day)} · ${timeLabel(b.slot)}<br>${result.duration} ${copyText('booking_minutes_cairo_time_heading')}</p><p>${copyText('booking_reference')} <bdi>${e(result.id)}</bdi></p><small>${copyText('booking_keep_this_reference_and_contact_us_for_cha')}</small></article>`
  }catch(x){
  btn.disabled=false
  err.textContent=({'422':rawCopy('booking_delivery_options_changed_refresh_the_page_'),'400':rawCopy('booking_check_name_and_phone_8_15_digits_'),'409':rawCopy('booking_that_slot_is_unavailable_choose_another_'),'429':rawCopy('booking_booking_limit_reached_please_contact_us_')})[x.message]||rawCopy('booking_unable_to_verify_booking_contact_us_before')
