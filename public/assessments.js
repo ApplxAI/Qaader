@@ -118,13 +118,14 @@ function screeningCard(){
  if(!mchatReady()||d.options.mchat===false)return ''
  return `<article class="assessmentCard"><div class="assessMark">${i('clipboard-list')}</div><div>
  <div class="assessMeta"><span>16–30 ${t('شهرًا','months')}</span><span>M-CHAT-R</span></div>
- <h3>${v(licensedMchatR.title)}</h3><p>${t('أجب عن عشرين سؤالًا للحصول على درجة الفحص الأولي واحتمال التوحد والخطوة التالية.','Answer twenty questions for an initial autism screening score, likelihood category and next steps.')}</p>
- <div class="assessActions"><button class="btn" onclick="startAssessment(-1,this)">${copyText('assessments_start')} ${arr()}</button></div></div></article>`
+ <h3>${t('اختبار احتمالية التوحد عند الأطفال','Autism likelihood screening for children')} <bdi dir="ltr">(M-CHAT-R™)</bdi></h3><p>${t('أجب عن عشرين سؤالًا للحصول على درجة الفحص الأولي واحتمال التوحد والخطوة التالية.','Answer twenty questions for an initial autism screening score, likelihood category and next steps.')}</p>
+ <div class="assessActions"><button class="btn" onclick="startAssessment(-1,this)">${t('ابدأ الاختبار','Start test')} ${arr()}</button></div></div></article>`
 }
 
 
 function assessmentsSection(){
- const items=screeningCard()+d.assessments.map((item,n)=>item.visible&&item.questions.length?`<article class="assessmentCard">
+ const screening=screeningCard()
+ const items=screening+d.assessments.map((item,n)=>item.visible&&item.questions.length?`<article class="assessmentCard">
  <div class="assessMark">${i('clipboard-list')}</div>
  <div><div class="assessMeta"><span>${item.max===''?t('العمر مفتوح','All ages'):`<bdi dir="ltr">${e(item.min)}–${e(item.max)}</bdi> ${t('شهرًا','months')}`}</span><span>${item.questions.length} ${t(item.questions.length>2&&item.questions.length<=10?'أسئلة':'سؤال',item.questions.length===1?'question':'questions')}</span></div>
  <h3>${v(item.title)}</h3><p>${v(item.intro)}</p>
@@ -132,7 +133,7 @@ function assessmentsSection(){
  </article>`:'').join('')
  return items?`<section id="assessments"><div class="wrap pad">
  <div class="heading"><div class="label">${copyText('assessments_label')}</div><h2>${copyText('assessments_title')}</h2><p>${copyText('assessments_intro')}</p></div>
- <div class="assessmentCards">${items}</div></div></section>`:''
+ <div class="assessmentCards">${items}${screening?`<small class="screenCredit" dir="auto">${v(licensedMchatR.copyright)}</small>`: ""}</div></div></section>`:''
 }
 function startAssessment(n,origin){
  const clinical=n===-1
@@ -213,8 +214,7 @@ function startAssessment(n,origin){
   screen(`<h2>${t('نتيجة فحص التوحد الأولي','Initial autism screening result')}</h2>
   <div class="assessAdvice" data-band="${band}"><h3>${heading} · <bdi dir="ltr">${score} / 20</bdi></h3><p>${advice}</p></div>
   <p>${notice}</p><p>${nextStep}</p>
-  <div class="assessActions"><button class="btn outline" data-back>${t('مراجعة الإجابات','Review answers')}</button><button class="btn outline" data-print>${t('طباعة','Print')}</button></div>
-  <small class="screenCredit" dir="auto">${v(item.copyright)}</small>`)
+  <div class="assessActions"><button class="btn outline" data-back>${t('مراجعة الإجابات','Review answers')}</button><button class="btn outline" data-print>${t('طباعة','Print')}</button></div>`)
   root.querySelector('[data-back]').onclick=()=>question(0)
   root.querySelector('[data-print]').onclick=()=>window.print()
  }
